@@ -20,6 +20,8 @@ public class AudioManager : MonoBehaviour
 
     private bool hasStarted;
     private bool playingMenuMusic;
+    private AudioClip pendingMusicClip;
+    private readonly List<AudioClip> availableTracks = new List<AudioClip>();
 
     private void Awake()
     {
@@ -66,6 +68,22 @@ public class AudioManager : MonoBehaviour
 
     private void Update()
     {
+        if (pendingMusicClip != null)
+        {
+            if (pendingMusicClip.loadState == AudioDataLoadState.Loaded && !AudioListener.pause)
+            {
+                musicSource.Play();
+                pendingMusicClip = null;
+            }
+            else if (pendingMusicClip.loadState == AudioDataLoadState.Failed)
+            {
+                Debug.LogError($"Unable to load music track '{pendingMusicClip.name}'.", this);
+                pendingMusicClip = null;
+                musicSource.clip = null;
+            }
+            return;
+        }
+
         if (!playingMenuMusic && musicSource.clip != null &&
             !musicSource.isPlaying && !AudioListener.pause)
         {
@@ -82,9 +100,10 @@ public class AudioManager : MonoBehaviour
     private void PlayMusicForScene(Scene scene)
     {
         bool isMenu = scene.name == menuSceneName;
-        if (isMenu == playingMenuMusic && musicSource.isPlaying) return;
+        if (isMenu == playingMenuMusic && (musicSource.isPlaying || pendingMusicClip != null)) return;
 
         playingMenuMusic = isMenu;
+        pendingMusicClip = null;
         musicSource.Stop();
         musicSource.clip = null;
         musicSource.loop = isMenu;
@@ -101,13 +120,12 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        musicSource.clip = musicClip;
-        musicSource.Play();
+        PlayMusicClip(musicClip);
     }
 
     private void PlayRandomGameplayTrack()
     {
-        List<AudioClip> availableTracks = new List<AudioClip>();
+        availableTracks.Clear();
         foreach (AudioClip clip in gameplayPlaylist)
         {
             if (clip != null && clip != musicSource.clip)
@@ -131,8 +149,21 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        musicSource.clip = availableTracks[Random.Range(0, availableTracks.Count)];
-        musicSource.Play();
+        PlayMusicClip(availableTracks[Random.Range(0, availableTracks.Count)]);
+    }
+
+    private void PlayMusicClip(AudioClip clip)
+    {
+        musicSource.clip = clip;
+        if (clip.loadState == AudioDataLoadState.Loaded)
+        {
+            musicSource.Play();
+            return;
+        }
+
+        pendingMusicClip = clip;
+        if (clip.loadState == AudioDataLoadState.Unloaded)
+            clip.LoadAudioData();
     }
 
     /// <summary>Plays an overlapping 2D sound using the saved SFX volume.</summary>
@@ -146,6 +177,7 @@ public class AudioManager : MonoBehaviour
     private void OnDisable()
     {
         SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+        pendingMusicClip = null;
     }
 
     private void OnDestroy()

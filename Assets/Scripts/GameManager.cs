@@ -99,6 +99,8 @@ public class GameManager : MonoBehaviour
         hasEnded = true;
         IsRunning = false;
 
+        BestRecords.RecordRun(scoreManager.Score, ElapsedTime, won);
+
         gameOverSequence.Play(ElapsedTime, scoreManager.Score, won);
     }
 

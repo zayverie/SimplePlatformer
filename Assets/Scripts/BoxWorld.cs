@@ -186,6 +186,14 @@ public class BoxWorld
         return true;
     }
 
+    public void CreateCheckpoint(Vector3 position, Vector3 scale)
+    {
+        int checkpointId = CollisionManager.Instance.RegisterCollider(
+            position, ScaledSize(scale), isCheckpoint: true);
+        CollisionManager.Instance.UpdateMatrix(checkpointId,
+            Matrix4x4.TRS(position, Quaternion.identity, scale));
+    }
+
     public void CreateGoal(Vector3 position, Vector3 scale)
     {
         int goalId = CollisionManager.Instance.RegisterCollider(position, ScaledSize(scale), isPlayer: false, isHazard: false, isGoal: true);
@@ -294,7 +302,9 @@ public class BoxWorld
                 for (int j = 0; j < hitIds.Count; j++)
                 {
                     int hitId = hitIds[j];
-                    if (hitId == PlayerId || hitId == enemyId || CollisionManager.Instance.GetPowerUpType(hitId) != PowerUpType.None)
+                    if (hitId == PlayerId || hitId == enemyId ||
+                        CollisionManager.Instance.IsCheckpoint(hitId) ||
+                        CollisionManager.Instance.GetPowerUpType(hitId) != PowerUpType.None)
                     {
                         continue;
                     }
@@ -318,6 +328,7 @@ public class BoxWorld
                     int hitId = groundHits[j];
                     if (hitId != PlayerId && hitId != enemyId &&
                         !CollisionManager.Instance.isHazard(hitId) &&
+                        !CollisionManager.Instance.IsCheckpoint(hitId) &&
                         CollisionManager.Instance.GetPowerUpType(hitId) == PowerUpType.None)
                     {
                         hasGroundAhead = true;
@@ -404,7 +415,8 @@ public class BoxWorld
                 for (int j = 0; j < hitIds.Count; j++)
                 {
                     int id = hitIds[j];
-                    if (id == PlayerId || CollisionManager.Instance.GetPowerUpType(id) != PowerUpType.None)
+                    if (id == PlayerId || CollisionManager.Instance.IsCheckpoint(id) ||
+                        CollisionManager.Instance.GetPowerUpType(id) != PowerUpType.None)
                     {
                         continue; 
                     }

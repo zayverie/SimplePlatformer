@@ -33,6 +33,7 @@ public class PlayerController
 
     public const int MaxLives = 999;
     public int Health => health;
+    public Vector3 RespawnPosition { get; private set; }
     public bool IsHurt { get; private set; }
     public bool HasFireballPowerup => hasFireballPowerup;
     public bool HasWon { get; private set; }
@@ -48,6 +49,7 @@ public class PlayerController
         this.speed = speed;
         this.gravity = gravity;
         position = startPosition;
+        RespawnPosition = startPosition;
     }
 
     public void Tick(float deltaTime)
@@ -85,7 +87,7 @@ public class PlayerController
             MoveHorizontal(deltaTime);
             MoveVertical(deltaTime);
             if (!IsHurt && health > 0)
-                IsBlocked(position);
+                IsBlocked(position, activateCheckpoints: true);
         }
 
         world.MovePlayer(position);
@@ -209,7 +211,7 @@ public class PlayerController
         }
     }
 
-    private bool IsBlocked(Vector3 proposedPosition, bool allowStomp = false)
+    private bool IsBlocked(Vector3 proposedPosition, bool allowStomp = false, bool activateCheckpoints = false)
     {
         if (CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out var hitId))
         {
@@ -234,6 +236,17 @@ public class PlayerController
                 if (health <= 0 || IsHurt) return true;
 
                 int id = hitId[i];
+
+                if (CollisionManager.Instance.IsCheckpoint(id))
+                {
+                    // Movement probes pass through; only the final player position activates a checkpoint.
+                    if (activateCheckpoints &&
+                        CollisionManager.Instance.TryGetBounds(id, out var checkpointBounds))
+                    {
+                        RespawnPosition = checkpointBounds.Center;
+                    }
+                    continue;
+                }
 
                 PowerUpType powerUp = CollisionManager.Instance.GetPowerUpType(id);
 
@@ -370,6 +383,7 @@ public class PlayerController
             foreach (int id in hitIds)
             {
                 if (CollisionManager.Instance.isHazard(id) ||
+                    CollisionManager.Instance.IsCheckpoint(id) ||
                     CollisionManager.Instance.GetPowerUpType(id) != PowerUpType.None)
                 {
                     continue;

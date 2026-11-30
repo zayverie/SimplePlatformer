@@ -789,6 +789,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnhancedMeshGenerator
   material: {fileID: 2100000, guid: 6050b35fbb190c047ac4ef2dcd67247c, type: 2}
+  checkpointMaterial: {fileID: 2100000, guid: d4810286a2714c7dba99c6dbc966e7ea, type: 2}
   groundMaterial: {fileID: 2100000, guid: 193829935211e4148a0c4e316b3c5ca7, type: 2}
   enemyMaterial: {fileID: 2100000, guid: 5a9401cc8cae11741a26af1a356c9ca6, type: 2}
   spikeMaterial: {fileID: 2100000, guid: 193829935211e4148a0c4e316b3c5ca7, type: 2}

@@ -15,10 +15,11 @@ public class AABBBounds
     public bool IsEnemy { get; set; }
     public bool IsInstaKill { get; set; }
     public bool IsGoal { get; set; }
+    public bool IsCheckpoint { get; set; }
     public PowerUpType PowerUp { get; set; }
     public Matrix4x4 Matrix { get; set; }
 
-    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false, bool isGoal = false)
+    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false, bool isGoal = false, bool isCheckpoint = false)
     {
         ID = id;
         IsPlayer = isPlayer;
@@ -27,6 +28,7 @@ public class AABBBounds
         PowerUp = powerUp;
         IsInstaKill = isInstaKill;
         IsGoal = isGoal;
+        IsCheckpoint = isCheckpoint;
         UpdateBounds(center, size);
     }
 
@@ -71,11 +73,16 @@ public class CollisionManager : MonoBehaviour
     private readonly Dictionary<int, AABBBounds> _colliders = new Dictionary<int, AABBBounds>();
     private int nextID = 0;
 
-    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false, bool isGoal = false)
+    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false, bool isGoal = false, bool isCheckpoint = false)
     {
         int id = nextID++;
-        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard, isEnemy, powerUp, isInstaKill, isGoal);
+        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard, isEnemy, powerUp, isInstaKill, isGoal, isCheckpoint);
         return id;
+    }
+
+    public bool IsCheckpoint(int id)
+    {
+        return _colliders.TryGetValue(id, out AABBBounds bounds) && bounds.IsCheckpoint;
     }
 
     public bool IsGoal(int id)

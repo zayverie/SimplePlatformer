@@ -18,6 +18,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public Material powerUpMaterial;
     public Material fireballMaterial;
     public Material goalMaterial;
+    public Material checkpointMaterial;
 
     public int instanceCount = 100;
     public float width = 1f;
@@ -80,6 +81,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private InstancedBoxRenderer playerRenderer;
     private InstancedBoxRenderer spinningStickRenderer;
     private InstancedBoxRenderer goalRenderer;
+    private InstancedBoxRenderer checkpointRenderer;
     private Material playerMaterial;
     private PlayerVisualFeedback playerFeedback;
 
@@ -93,6 +95,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private readonly List<Matrix4x4> editModeInvincibilityPowerUpMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeSpinningStickMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeGoalMatrices = new List<Matrix4x4>();
+    private readonly List<Matrix4x4> editModeCheckpointMatrices = new List<Matrix4x4>();
 
     [Header("Power-Up Visuals")]
     public Material fireballPowerupMaterial;
@@ -165,7 +168,13 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 "under Score Feedback in the EnhancedMeshGenerator Inspector.", this);
         }
 
-        SetupCamera();
+        if (cameraFollow == null)
+        {
+            Debug.LogError("Assign Camera Follow in the EnhancedMeshGenerator Inspector.", this);
+            enabled = false;
+            return;
+        }
+
         InitializeRenderers();
 
         renderingCamera = cameraFollow.GetComponent<Camera>();
@@ -216,6 +225,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 else if (shape.isGoal)
                 {
                     world.CreateGoal(position, shape.scale);
+                }
+                else if (shape.isCheckpoint)
+                {
+                    world.CreateCheckpoint(position, shape.scale);
                 }
                 else
                 {
@@ -320,6 +333,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     {
         editModeMatrices.Clear();
         editModeGoalMatrices.Clear();
+        editModeCheckpointMatrices.Clear();
         editModeSpikeMatrices.Clear();
         editModeFireballPowerUpMatrices.Clear();
         editModeExtraLifePowerUpMatrices.Clear();
@@ -366,6 +380,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 {
                     editModeGoalMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
                 }
+                else if (shape.isCheckpoint)
+                {
+                    editModeCheckpointMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                }
                 else
                 {
                     editModeMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
@@ -380,6 +398,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         enemyRenderer.Render(editModeEnemyMatrices);
         spinningStickRenderer.Render(editModeSpinningStickMatrices);
         goalRenderer.Render(editModeGoalMatrices);
+        checkpointRenderer?.Render(editModeCheckpointMatrices);
     }
 
     private void InitializeRenderers()
@@ -397,6 +416,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
         fireballRenderer = new InstancedBoxRenderer(cubeMesh, fireballMaterial != null ? fireballMaterial : material);
         spinningStickRenderer = new InstancedBoxRenderer(SpinningStickMeshBuilder.Build(width, height, depth), activeSpikeMaterial);
         goalRenderer = new InstancedBoxRenderer(cubeMesh, goalMaterial != null ? goalMaterial : material);
+        checkpointRenderer = checkpointMaterial != null
+            ? new InstancedBoxRenderer(cubeMesh, checkpointMaterial) : null;
 
         fireballPowerUpRenderer = new InstancedBoxRenderer( 
             diamondMesh, fireballPowerupMaterial != null    
@@ -408,32 +429,6 @@ public class EnhancedMeshGenerator : MonoBehaviour
             diamondMesh, invincibilityPowerupMaterial != null  
             ? invincibilityPowerupMaterial : material);
     }
-    private void SetupCamera()
-    {
-        if (cameraFollow != null) return;
-
-        Camera mainCamera = Camera.main;
-        if (mainCamera != null)
-        {
-            cameraFollow = mainCamera.GetComponent<PlayerCameraFollow>();
-            if (cameraFollow == null)
-            {
-                cameraFollow = mainCamera.gameObject.AddComponent<PlayerCameraFollow>();
-            }
-        }
-        else
-        {
-            // No camera in the scene yet — create one so the sample still runs.
-            GameObject cameraObj = new GameObject("PlayerCamera");
-            Camera cam = cameraObj.AddComponent<Camera>();
-            cameraFollow = cameraObj.AddComponent<PlayerCameraFollow>();
-            cam.tag = "MainCamera";
-        }
-
-        cameraFollow.offset = new Vector3(0, 0, -15);
-        cameraFollow.smoothSpeed = 0.1f;
-    }
-
     // Hook this up to a button to test spawning more boxes at runtime.
     // public void AddRandomBox()
     // {
@@ -460,12 +455,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
     private void RespawnPlayer()
     {
-        Vector3 startPosition = new Vector3(
-            playerStartPosition.x,
-            playerStartPosition.y,
-            constantZPosition);
-
-        player?.Respawn(startPosition);
+        player?.Respawn(player.RespawnPosition);
         playerFeedback.Reset();
     }
 

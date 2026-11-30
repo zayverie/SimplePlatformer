@@ -23,6 +23,8 @@ public class LevelShapes
     [Tooltip("Points awarded once when this enemy is defeated by any player attack.")]
     public int enemyScoreReward = 100;
     public bool isSpinningStick = false;
-    public bool isGoal;
     public bool spinClockwise;
+    public bool isGoal;
+    [Tooltip("Invisible during gameplay. Position is the respawn point; scale defines the trigger area.")]
+    public bool isCheckpoint;
 }
