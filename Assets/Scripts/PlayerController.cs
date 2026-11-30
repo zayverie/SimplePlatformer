@@ -23,7 +23,7 @@ public class PlayerController
     private bool hasFireballPowerup = false;
     private float fireTimer = 0f;
     private float facingDirection = 1f; // 1 for right, -1 for left
-    private float starInvincibilityTimer = 0f; // timer for invincibility after collecting a power-up
+    private float invincibilityTimer = 0f; // timer for invincibility after collecting a power-up
 
     public int Health => health;
     public bool IsHurt { get; private set; }
@@ -46,9 +46,9 @@ public class PlayerController
             invulnerabilityAfterHitTimer -= deltaTime;
         }
 
-        if (starInvincibilityTimer > 0)
+        if (invincibilityTimer > 0)
         {
-            starInvincibilityTimer -= deltaTime;
+            invincibilityTimer -= deltaTime;
         }
 
         if (hasFireballPowerup)
@@ -198,7 +198,7 @@ public class PlayerController
                     }
                     else if (powerUp == PowerUpType.Invincibility)
                     {
-                        starInvincibilityTimer = 8f; 
+                        invincibilityTimer = 8f; 
                     }
                     continue; // skip to the next collider since this one is a power-up
                 }
@@ -211,9 +211,16 @@ public class PlayerController
 
                 if (CollisionManager.Instance.isHazard(hitId[i]))
                 {
-                    if (starInvincibilityTimer > 0) // only take damage if not invincible
+                    if (invincibilityTimer > 0) // only take damage if not invincible
                     {
-                        world.RemoveObject(id); // remove the hazard from the world
+                        if(CollisionManager.Instance.isEnemy(id))
+                        {
+                            world.RemoveObject(id); 
+                        }
+                        else
+                        {
+                            blocked = true;
+                        }
                     }
                     else
                     {
