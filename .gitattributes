@@ -176,3 +176,8 @@ Assets/TextMesh[[:space:]]Pro/**/*.TTF -filter -diff -merge -text
 Assets/TextMesh[[:space:]]Pro/**/*.png -filter -diff -merge -text
 Assets/TextMesh[[:space:]]Pro/**/*.jpg -filter -diff -merge -text
 Assets/TextMesh[[:space:]]Pro/**/*.psd -filter -diff -merge -text
+
+# Keep imported music and SFX below GitHub's file-size limit in ordinary Git.
+Assets/8-bit[[:space:]]Platformer[[:space:]]Music[[:space:]]Pack/**/*.wav -filter -diff -merge -text
+Assets/Free[[:space:]]Music[[:space:]]Starter[[:space:]]Pack/**/*.wav -filter -diff -merge -text
+Assets/Retro[[:space:]]Essential[[:space:]]SFX[[:space:]]by[[:space:]]Krumble[[:space:]]Hut/**/*.wav -filter -diff -merge -text

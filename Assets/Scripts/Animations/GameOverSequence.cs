@@ -308,6 +308,7 @@ public class GameOverSequence : MonoBehaviour
 
     private void TryAgain()
     {
+        SFXHandler.Instance?.PlayMenuClick();
         results.interactable = false;
 
         string scenePath = SceneManager.GetActiveScene().path;
@@ -325,8 +326,9 @@ public class GameOverSequence : MonoBehaviour
 
     private void ReturnToMenu()
     {
-    #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-    #endif
+        SFXHandler.Instance?.PlayMenuClick();
+        results.interactable = false;
+        CollisionManager.Instance.ClearColliders();
+        SceneManager.LoadScene("Main Menu", LoadSceneMode.Single);
     }
 }

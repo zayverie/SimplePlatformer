@@ -178,6 +178,7 @@ public class BoxWorld
             DefeatedEnemyMatrices.Add(originalMatrix);
         }
         CollisionManager.Instance.RemoveCollider(id);
+        SFXHandler.Instance?.PlaySquash();
         EnemyDefeated?.Invoke(enemyRewards[id]);
         Vector3 popupPosition = originalMatrix.GetColumn(3);
         popupPosition.y += ScaledSize(originalMatrix.lossyScale).y * 0.5f;
@@ -239,6 +240,7 @@ public class BoxWorld
 
     public void SpawnFireball(Vector3 position, float direction)
     {
+        SFXHandler.Instance?.PlayFireball();
         fireballIds.Add(new Vector4(position.x, position.y, position.z, direction)); 
         FireballMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * 0.4f)); 
     }

@@ -21,6 +21,7 @@ public class PlayerController
     private float invulnerabilityAfterHitDuration = 1.0f;
     private bool isGrounded;
     private bool stompedThisTick;
+    private float footstepTimer;
 
     public const float FireballShieldDuration = 2f;
     private float fireballShieldTimer;
@@ -102,8 +103,11 @@ public class PlayerController
         Vector3 groundCheckPosition =
             position + Vector3.down * 0.05f;
 
+        bool wasGrounded = isGrounded;
         bool blocked = IsBlocked(groundCheckPosition);
         isGrounded = !IsHurt && blocked;
+        if (isGrounded && !wasGrounded)
+            SFXHandler.Instance?.PlayLanding();
     }
 
     private void ApplyGravity(float deltaTime)
@@ -133,6 +137,7 @@ public class PlayerController
         {
             velocity.y = jumpVelocity;
             isGrounded = false;
+            SFXHandler.Instance?.PlayJump();
         }
     }
 
@@ -158,12 +163,27 @@ public class PlayerController
             currentSpeed = speed * goingDownGravityMultiplier; // slower horizontal movement while falling
         }
 
+        float previousX = position.x;
         Vector3 target = position;
         target.x += input * currentSpeed * deltaTime;
 
         if (!IsBlocked(target))
         {
             position.x = target.x;
+        }
+
+        if (isGrounded && !IsHurt && Mathf.Abs(position.x - previousX) > 0.0001f)
+        {
+            footstepTimer -= deltaTime;
+            if (footstepTimer <= 0f)
+            {
+                SFXHandler.Instance?.PlayFootstep();
+                footstepTimer = 0.3f;
+            }
+        }
+        else
+        {
+            footstepTimer = 0f;
         }
     }
 
@@ -233,6 +253,7 @@ public class PlayerController
                     {
                         invincibilityTimer = 8f; 
                     }
+                    SFXHandler.Instance?.PlayPowerUp();
                     PowerUpCollected?.Invoke(powerUp);
                     continue;
                 }
@@ -298,6 +319,7 @@ public class PlayerController
                 hasFireballPowerup = false;
                 fireTimer = 0f;
                 fireballShieldTimer = FireballShieldDuration;
+                SFXHandler.Instance?.PlayShieldBreak();
                 return;
             }
         }
@@ -309,6 +331,7 @@ public class PlayerController
         }
 
         health = Mathf.Max(0, health - amount);
+        SFXHandler.Instance?.PlayDeath();
 
         Debug.Log($"Player took {amount} damage! Health is now {health}.");
 
