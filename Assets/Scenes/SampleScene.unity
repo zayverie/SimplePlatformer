@@ -946,6 +946,20 @@ MonoBehaviour:
     isSpike: 1
     powerUpType: 0
     isEnemy: 0
+  - name: Extra Life
+    position: {x: -91.4, y: 1.65, z: 0}
+    scale: {x: 1, y: 2.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 2
+    isEnemy: 0
+  - name: Invincibility
+    position: {x: -86.4, y: 1.65, z: 0}
+    scale: {x: 1, y: 2.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 3
+    isEnemy: 0
   - name: Fireball
     position: {x: -89.19, y: 1.65, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
@@ -953,6 +967,9 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 1
     isEnemy: 0
+  fireballPowerupMaterial: {fileID: 2100000, guid: f478a6c02c0142c4a8674e671542b911, type: 2}
+  extraLifePowerupMaterial: {fileID: 2100000, guid: e92f4d87e4f273347bf706c420805cb8, type: 2}
+  invincibilityPowerupMaterial: {fileID: 2100000, guid: 0aa7068d3302bae4e8fb692afd98e8b1, type: 2}
 --- !u!4 &735635756
 Transform:
   m_ObjectHideFlags: 0
