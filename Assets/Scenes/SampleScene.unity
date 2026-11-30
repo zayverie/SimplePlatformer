@@ -1749,6 +1749,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1759,6 +1760,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1769,6 +1771,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1779,6 +1782,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1789,6 +1793,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 1
@@ -1799,6 +1804,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 1
@@ -1809,6 +1815,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 1
@@ -1819,6 +1826,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1829,6 +1837,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1839,6 +1848,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1849,6 +1859,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 1
@@ -1859,6 +1870,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 1
@@ -1869,6 +1881,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 1
@@ -1879,6 +1892,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1889,6 +1903,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -1899,6 +1914,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
+    enemyScoreReward: 100
     isSpinningStick: 1
     isGoal: 0
     spinClockwise: 0
@@ -2243,6 +2259,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &910000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
 --- !u!1 &1059440414
 GameObject:
   m_ObjectHideFlags: 0
@@ -4779,29 +4808,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118904716}
   m_CullTransparentMesh: 1
---- !u!1001 &910000001
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
---- !u!4 &910000002 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
-  m_PrefabInstance: {fileID: 910000001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 910000002}
+  - {fileID: 910000001}
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}

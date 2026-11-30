@@ -6,7 +6,7 @@ public sealed class PlayerVisualFeedback
     private const float PowerUpFadeDuration = 0.12f;
     private const float InvincibilityWarningDuration = 2f;
     private const float BlinkFrequency = 5f;
-    private const float MinimumOpacity = 0.55f;
+    private const float MinimumOpacity = 0.2f;
     private const float OpacityRecoveryDuration = 0.25f;
 
     private readonly Material material;

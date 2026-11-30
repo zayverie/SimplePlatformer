@@ -258,6 +258,9 @@ public class PlayerController
                     continue;
                 }
 
+                bool isHazard = CollisionManager.Instance.isHazard(id);
+                if (isHazard && fireballShieldTimer > 0f) continue;
+
                 if (invincibilityTimer <= 0f && CollisionManager.Instance.isEnemy(id) &&
                     (velocity.y <= 0f || stompedThisTick) &&
                     CollisionManager.Instance.TryGetBounds(world.PlayerId, out var playerBounds) &&
@@ -275,7 +278,7 @@ public class PlayerController
                     }
                 }
 
-                if (CollisionManager.Instance.isHazard(hitId[i]))
+                if (isHazard)
                 {
                     if (invincibilityTimer > 0)
                     {
@@ -291,7 +294,8 @@ public class PlayerController
                     else
                     {
                         TakeDamage(1);
-                        blocked = true;
+                        if (fireballShieldTimer <= 0f)
+                            blocked = true;
                     }
                     continue;
                 }

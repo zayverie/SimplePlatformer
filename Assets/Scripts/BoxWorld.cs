@@ -128,7 +128,7 @@ public class BoxWorld
         Vector3 stickSize = new Vector3(size.x, size.y * 0.2f, size.z);
 
         int stickId = CollisionManager.Instance.RegisterCollider(
-            position, stickSize, isPlayer: false, isHazard: true, isInstaKill: true);
+            position, stickSize, isPlayer: false, isHazard: true);
 
         spinningStickData.Add(new Vector4(position.x, position.y, position.z, 0f));
         spinningStickDirections.Add(clockwise ? -1f : 1f);
