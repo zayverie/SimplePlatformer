@@ -155,4 +155,10 @@ public class CollisionManager : MonoBehaviour
     {
         return _colliders.TryGetValue(id, out bounds);
     }
+
+    public void ClearColliders()
+    {
+        _colliders.Clear();
+        nextID = 0;
+    }
 }

@@ -29,6 +29,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     [Header("Camera")]
     public PlayerCameraFollow cameraFollow;
 
+    [Header("Game State")]
+    [SerializeField] private HurtSequence hurtSequence;
+    [SerializeField] private GameManager gameManager;
+
     [Header("World Layout")]
     [Tooltip("Player, ground, and random boxes all share this Z so the scene stays on one plane.")]
     public float constantZPosition = 0f;
@@ -41,7 +45,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public float groundY = -20f;
     public float groundWidth = 200f;
     public float groundDepth = 200f;
-
+    
     [Header("Level Design")]
     public LevelShapes[] levelShapes;
 
@@ -67,16 +71,58 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public Material fireballPowerupMaterial;
     public Material extraLifePowerupMaterial;
     public Material invincibilityPowerupMaterial;
+
+    public PlayerController Player => player;
+    
     void Awake()
     {
         instance = this;
     }
-    
+
+    private void OnEnable()
+    {
+        if (!Application.isPlaying || hurtSequence == null) return;
+
+        hurtSequence.BounceUpdated += UpdateHurtBounce;
+        hurtSequence.RespawnRequested += RespawnPlayer;
+        hurtSequence.Completed += CompletePlayerHurt;
+    }
+
+    private void OnDisable()
+    {
+        if (hurtSequence == null) return;
+
+        hurtSequence.BounceUpdated -= UpdateHurtBounce;
+        hurtSequence.RespawnRequested -= RespawnPlayer;
+        hurtSequence.Completed -= CompletePlayerHurt;
+    }
+
     void Start()
     {
         if (material == null) return;
 
-        if (!Application.isPlaying) return; // don't run the rest of Start() in edit mode
+        if (!Application.isPlaying) return;
+
+        if (gameManager == null)
+        {
+            Debug.LogError(
+                "EnhancedMeshGenerator requires a GameManager. " +
+                "Assign it under Game State in the Inspector.",
+                this);
+
+            enabled = false;
+            return;
+        }
+
+        if (hurtSequence == null)
+        {
+            Debug.LogError(
+                "Assign HurtSequence under Game State in the Inspector.",
+                this);
+
+            enabled = false;
+            return;
+        }
 
         SetupCamera();
         InitializeRenderers();
@@ -121,6 +167,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
             }
         }
         player = new PlayerController(world, cameraFollow, playerStart, movementSpeed, gravity);
+        cameraFollow.SetPlayerPosition(playerStart);
     }
 
 
@@ -136,10 +183,24 @@ public class EnhancedMeshGenerator : MonoBehaviour
         {
             if (player != null && world != null)
             {
-                world.UpdateEnemies(Time.deltaTime);
-                world.UpdatePowerUps(Time.deltaTime);
-                world.UpdateFireballs(Time.deltaTime);
-                player.Tick(Time.deltaTime);
+                if (gameManager != null &&
+                    gameManager.IsRunning &&
+                    !player.IsHurt)
+                {
+                    world.UpdateEnemies(Time.deltaTime);
+                    world.UpdatePowerUps(Time.deltaTime);
+                    world.UpdateFireballs(Time.deltaTime);
+                    player.Tick(Time.deltaTime);
+
+                    if (player.Health <= 0)
+                    {
+                        gameManager.LoseGame();
+                    }
+                    else if (player.IsHurt)
+                    {
+                        hurtSequence.Play(player.Health);
+                    }
+                }
                 boxRenderer.Render(world.Matrices, renderingCamera);
                 spikeRenderer.Render(world.SpikeMatrices, renderingCamera);
                 enemyRenderer.Render(world.EnemyMatrices, renderingCamera);
@@ -262,4 +323,24 @@ public class EnhancedMeshGenerator : MonoBehaviour
     // {
     //     world.AddRandomBox(new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
     // }
+
+    private void UpdateHurtBounce(float deltaTime)
+    {
+        player?.TickHurtBounce(deltaTime);
+    }
+
+    private void RespawnPlayer()
+    {
+        Vector3 startPosition = new Vector3(
+            playerStartPosition.x,
+            playerStartPosition.y,
+            constantZPosition);
+
+        player?.Respawn(startPosition);
+    }
+
+    private void CompletePlayerHurt()
+    {
+        player?.CompleteHurt();
+    }
 }

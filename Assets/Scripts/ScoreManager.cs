@@ -1,0 +1,46 @@
+using UnityEngine;
+
+public class ScoreManager : MonoBehaviour
+{
+    public static ScoreManager Instance { get; private set; }
+
+    public int Score { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+            return;
+        }
+
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    public void AddScore(int amount)
+    {
+        if (amount < 0) return;
+
+        Score += amount;
+    }
+
+    public void RemoveScore(int amount)
+    {
+        if (amount < 0) return;
+
+        Score = Mathf.Max(0, Score - amount);
+    }
+
+    public void ResetScore()
+    {
+        Score = 0;
+    }
+}

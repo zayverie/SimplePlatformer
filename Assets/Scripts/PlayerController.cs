@@ -25,6 +25,9 @@ public class PlayerController
     private float facingDirection = 1f; // 1 for right, -1 for left
     private float starInvincibilityTimer = 0f; // timer for invincibility after collecting a power-up
 
+    public int Health => health;
+    public bool IsHurt { get; private set; }
+
     public PlayerController(BoxWorld world, PlayerCameraFollow cameraFollow, Vector3 startPosition, float speed, float gravity)
     {
         this.world = world;
@@ -36,6 +39,8 @@ public class PlayerController
 
     public void Tick(float deltaTime)
     {
+        if (health <= 0 || IsHurt) return;
+        
         if (invulnerabilityAfterHitTimer > 0)
         {
             invulnerabilityAfterHitTimer -= deltaTime;
@@ -57,10 +62,13 @@ public class PlayerController
         }
 
         CheckGrounded();
-        Jump();
-        ApplyGravity(deltaTime);
-        MoveHorizontal(deltaTime);
-        MoveVertical(deltaTime);
+        if (!IsHurt && health > 0)
+        {
+            Jump();
+            ApplyGravity(deltaTime);
+            MoveHorizontal(deltaTime);
+            MoveVertical(deltaTime);
+        }
 
         world.MovePlayer(position);
         cameraFollow?.SetPlayerPosition(position);
@@ -74,8 +82,11 @@ public class PlayerController
             return;
         }
 
-        Vector3 groundCheckPosition = position + Vector3.down * 0.05f; // small offset downwards
-        isGrounded = IsBlocked(groundCheckPosition);
+        Vector3 groundCheckPosition =
+            position + Vector3.down * 0.05f;
+
+        bool blocked = IsBlocked(groundCheckPosition);
+        isGrounded = !IsHurt && blocked;
     }
 
     private void ApplyGravity(float deltaTime)
@@ -140,13 +151,19 @@ public class PlayerController
     }
 
     private void MoveVertical(float deltaTime)
-    {   
+    {
+        if (health <= 0 || IsHurt) return;
+
         Vector3 target = position;
         target.y += velocity.y * deltaTime;
 
-        if (IsBlocked(target))
+        bool blocked = IsBlocked(target);
+
+        if (IsHurt) return;
+
+        if (blocked)
         {
-            velocity.y = 0;
+            velocity.y = 0f;
         }
         else
         {
@@ -161,6 +178,8 @@ public class PlayerController
             bool blocked = false;
             for (int i = 0; i < hitId.Count; i++)
             {
+                if (health <= 0 || IsHurt) return true;
+
                 int id = hitId[i];
 
                 PowerUpType powerUp = CollisionManager.Instance.GetPowerUpType(id);
@@ -194,7 +213,7 @@ public class PlayerController
                     {
                         if (invulnerabilityAfterHitTimer <= 0)
                         {
-                            TakeDamage(1, EnhancedMeshGenerator.instance.playerStartPosition); // reset to start position
+                            TakeDamage(1); // reset to start position
                         }
                         blocked = true; // blocked by a hazard
                     }
@@ -207,24 +226,82 @@ public class PlayerController
         return false; // no collision, not blocked
     }
 
-    private void TakeDamage(int amount, Vector3 startPosition)
+    private void TakeDamage(int amount)
     {
-        health -= amount;
-        position = startPosition; // reset position to start
-        invulnerabilityAfterHitTimer = invulnerabilityAfterHitDuration; // start invulnerability timer
+        if (health <= 0 || IsHurt) return;
+
+        health = Mathf.Max(0, health - amount);
+
         Debug.Log($"Player took {amount} damage! Health is now {health}.");
 
+        IsHurt = true;
+        isGrounded = false;
+        velocity = Vector3.up * (jumpVelocity * 0.6f);
 
         if (health <= 0)
         {
-            health = 3; // reset health
-            velocity = Vector3.zero; // reset velocity
-            Debug.Log("Player has died! Resetting position and health.");
+            Debug.Log("Player has died!");
+        }
+    }
+
+    public void TickHurtBounce(float deltaTime)
+    {
+        if (!IsHurt) return;
+
+        float gravityMultiplier = velocity.y > 0f
+            ? goingUpGravityMultiplier
+            : goingDownGravityMultiplier;
+
+        velocity.y -= gravity * gravityMultiplier * deltaTime;
+
+        Vector3 target = position;
+        target.y += velocity.y * deltaTime;
+
+        bool blocked = false;
+
+        if (CollisionManager.Instance.CheckCollision(
+            world.PlayerId, target, out var hitIds))
+        {
+            foreach (int id in hitIds)
+            {
+                if (CollisionManager.Instance.isHazard(id) ||
+                    CollisionManager.Instance.GetPowerUpType(id) != PowerUpType.None)
+                {
+                    continue;
+                }
+
+                blocked = true;
+                break;
+            }
+        }
+
+        if (blocked)
+        {
+            velocity.y = 0f;
         }
         else
         {
-            velocity.y = jumpVelocity * 0.6f; // bounce the player up when taking damage
-            isGrounded = false; // player is in the air after taking damage
+            position = target;
         }
+
+        world.MovePlayer(position);
+        cameraFollow?.SetPlayerPosition(position);
     }
+
+    public void Respawn(Vector3 startPosition)
+    {
+        position = startPosition;
+        velocity = Vector3.zero;
+        isGrounded = false;
+
+        world.MovePlayer(position);
+        cameraFollow?.SetPlayerPosition(position);
+    }
+
+    public void CompleteHurt()
+    {
+        invulnerabilityAfterHitTimer = invulnerabilityAfterHitDuration;
+        IsHurt = false;
+    }
+
 }
