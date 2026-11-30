@@ -45,6 +45,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public LevelShapes[] levelShapes;
 
     private BoxWorld world;
+    private Camera renderingCamera;
     private PlayerController player;
     private InstancedBoxRenderer boxRenderer;
     private InstancedBoxRenderer spikeRenderer;
@@ -67,6 +68,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         SetupCamera();
 
+        renderingCamera = cameraFollow.GetComponent<Camera>();
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
         Material activeSpikeMaterial = spikeMaterial != null ? spikeMaterial : material;
 
@@ -128,10 +130,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
             {
                 world.UpdateFireballs(Time.deltaTime);
                 player.Tick(Time.deltaTime);
-                boxRenderer.Render(world.Matrices);
-                spikeRenderer.Render(world.SpikeMatrices);
-                powerUpRenderer.Render(world.PowerUpMatrices);
-                fireballRenderer.Render(world.FireballMatrices);
+                boxRenderer.Render(world.Matrices, renderingCamera);
+                spikeRenderer.Render(world.SpikeMatrices, renderingCamera);
+                powerUpRenderer.Render(world.PowerUpMatrices, renderingCamera);
+                fireballRenderer.Render(world.FireballMatrices, renderingCamera);
             }
         }
         else
