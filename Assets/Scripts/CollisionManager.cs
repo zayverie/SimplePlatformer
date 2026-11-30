@@ -13,16 +13,18 @@ public class AABBBounds
     public bool IsPlayer { get; private set; }
     public bool IsHazard { get; set; }
     public bool IsEnemy { get; set; }
+    public bool IsInstaKill { get; set; }
     public PowerUpType PowerUp { get; set; }
     public Matrix4x4 Matrix { get; set; }
 
-    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None)
+    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false)
     {
         ID = id;
         IsPlayer = isPlayer;
         IsHazard = isHazard;
         IsEnemy = isEnemy;
         PowerUp = powerUp;
+        IsInstaKill = isInstaKill;
         UpdateBounds(center, size);
     }
 
@@ -67,11 +69,16 @@ public class CollisionManager : MonoBehaviour
     private readonly Dictionary<int, AABBBounds> _colliders = new Dictionary<int, AABBBounds>();
     private int nextID = 0;
 
-    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None)
+    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false)
     {
         int id = nextID++;
-        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard, isEnemy, powerUp);
+        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard, isEnemy, powerUp, isInstaKill);
         return id;
+    }
+
+    public bool IsInstaKill(int id)
+    {
+        return _colliders.TryGetValue(id, out AABBBounds bounds) && bounds.IsInstaKill;
     }
 
     public bool isEnemy(int id)
