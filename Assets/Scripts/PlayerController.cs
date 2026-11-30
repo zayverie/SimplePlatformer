@@ -11,10 +11,13 @@ public class PlayerController
 
     private float jumpVelocity = 12f; // jump velocity
     private float goingUpGravityMultiplier = 2.5f; // gravity multiplier when going up
-    private float goingDownGravityMultiplier = 0.5f; // gravity multiplier when going down (slower fall)
+    private float goingDownGravityMultiplier = 0.8f; // gravity multiplier when going down (slower fall)
 
     private Vector3 position;
+    private int health = 3;
     private Vector3 velocity;
+    private float invulnerabilityAfterHitTimer = 0f; // timer for invulnerability after taking damage
+    private float invulnerabilityAfterHitDuration = 1.0f; // duration of invulnerability after taking damage
     private bool isGrounded;
 
     public PlayerController(BoxWorld world, PlayerCameraFollow cameraFollow, Vector3 startPosition, float speed, float gravity)
@@ -28,6 +31,11 @@ public class PlayerController
 
     public void Tick(float deltaTime)
     {
+        if (invulnerabilityAfterHitTimer > 0)
+        {
+            invulnerabilityAfterHitTimer -= deltaTime;
+        }
+
         CheckGrounded();
         Jump();
         ApplyGravity(deltaTime);
@@ -123,6 +131,42 @@ public class PlayerController
 
     private bool IsBlocked(Vector3 proposedPosition)
     {
-        return CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out _);
+        if (CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out var hitId))
+        {
+            for (int i = 0; i < hitId.Count; i++)
+            {
+                if (CollisionManager.Instance.isHazard(hitId[i]))
+                {
+                    if (invulnerabilityAfterHitTimer <= 0)
+                    {
+                        TakeDamage(1, EnhancedMeshGenerator.instance.playerStartPosition); // reset to start position
+                    }
+                    return true; // blocked by a collider
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private void TakeDamage(int amount, Vector3 startPosition)
+    {
+        health -= amount;
+        position = startPosition; // reset position to start
+        invulnerabilityAfterHitTimer = invulnerabilityAfterHitDuration; // start invulnerability timer
+        Debug.Log($"Player took {amount} damage! Health is now {health}.");
+
+
+        if (health <= 0)
+        {
+            health = 3; // reset health
+            velocity = Vector3.zero; // reset velocity
+            Debug.Log("Player has died! Resetting position and health.");
+        }
+        else
+        {
+            velocity.y = jumpVelocity * 0.6f; // bounce the player up when taking damage
+            isGrounded = false; // player is in the air after taking damage
+        }
     }
 }

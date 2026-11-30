@@ -11,12 +11,14 @@ public class AABBBounds
     public Vector3 Max { get; private set; }
     public int ID { get; private set; }
     public bool IsPlayer { get; private set; }
+    public bool IsHazard { get; set; }
     public Matrix4x4 Matrix { get; set; }
 
-    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false)
+    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false)
     {
         ID = id;
         IsPlayer = isPlayer;
+        IsHazard = isHazard;
         UpdateBounds(center, size);
     }
 
@@ -61,11 +63,20 @@ public class CollisionManager : MonoBehaviour
     private readonly Dictionary<int, AABBBounds> _colliders = new Dictionary<int, AABBBounds>();
     private int nextID = 0;
 
-    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false)
+    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false)
     {
         int id = nextID++;
-        _colliders[id] = new AABBBounds(center, size, id, isPlayer);
+        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard);
         return id;
+    }
+
+    public bool isHazard(int id)
+    {
+        if (_colliders.TryGetValue(id, out AABBBounds bounds))
+        {
+            return bounds.IsHazard;
+        }
+        return false;
     }
 
     public void UpdateCollider(int id, Vector3 center, Vector3 size)

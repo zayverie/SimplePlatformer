@@ -6,8 +6,12 @@ using UnityEngine;
 [ExecuteInEditMode]
 public class EnhancedMeshGenerator : MonoBehaviour
 {
+    //make instance of this class accessible to other scripts
+    public static EnhancedMeshGenerator instance;
+    
     [Header("Rendering")]
     public Material material;
+    public Material spikeMaterial;
     public int instanceCount = 100;
     public float width = 1f;
     public float height = 1f;
@@ -40,9 +44,16 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private BoxWorld world;
     private PlayerController player;
     private InstancedBoxRenderer boxRenderer;
+    private InstancedBoxRenderer spikeRenderer;
 
     private readonly List<Matrix4x4> editModeMatrices = new List<Matrix4x4>();
+    private readonly List<Matrix4x4> editModeSpikeMatrices = new List<Matrix4x4>();
 
+    void Awake()
+    {
+        instance = this;
+    }
+    
     void Start()
     {
         if (material == null) return;
@@ -52,7 +63,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
         SetupCamera();
 
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
+        Material activeSpikeMaterial = spikeMaterial != null ? spikeMaterial : material;
+
         boxRenderer = new InstancedBoxRenderer(mesh, material);
+        spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), activeSpikeMaterial);
 
         world = new BoxWorld(width, height, depth);
 
@@ -66,7 +80,15 @@ public class EnhancedMeshGenerator : MonoBehaviour
             foreach(LevelShapes shape in levelShapes)
             {
                 Vector3 position = new Vector3(shape.position.x, shape.position.y, constantZPosition);
-                world.CreateBox(position, shape.scale);
+
+                if (shape.isSpike)
+                {
+                    world.CreateSpike(position, shape.scale, shape.rotation);
+                }
+                else
+                {
+                    world.CreateBox(position, shape.scale);
+                }
             }
         }
         player = new PlayerController(world, cameraFollow, playerStart, movementSpeed, gravity);
@@ -80,12 +102,17 @@ public class EnhancedMeshGenerator : MonoBehaviour
             if(material == null) return;
             Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
             boxRenderer = new InstancedBoxRenderer(mesh, material);
+            spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), spikeMaterial != null ? spikeMaterial : material);
         }
 
         if (Application.isPlaying)
         {
-            player.Tick(Time.deltaTime);
-            boxRenderer.Render(world.Matrices);
+            if (player != null && world != null)
+            {
+                player.Tick(Time.deltaTime);
+                boxRenderer.Render(world.Matrices);
+                spikeRenderer.Render(world.SpikeMatrices);
+            }
         }
         else
         {
@@ -97,6 +124,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private void RenderEditModePreview()
     {
         editModeMatrices.Clear();
+        editModeSpikeMatrices.Clear();
 
         editModeMatrices.Add(Matrix4x4.TRS(     
             new Vector3(0, groundY, constantZPosition),  
@@ -108,10 +136,18 @@ public class EnhancedMeshGenerator : MonoBehaviour
             foreach(LevelShapes shape in levelShapes)
             {
                 Vector3 position = new Vector3(shape.position.x, shape.position.y, constantZPosition);
-                editModeMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                if (shape.isSpike)
+                {
+                    editModeSpikeMatrices.Add(Matrix4x4.TRS(position, Quaternion.Euler(shape.rotation), shape.scale));
+                }
+                else
+                {
+                    editModeMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                }
             }
         }
         boxRenderer.Render(editModeMatrices);
+        spikeRenderer.Render(editModeSpikeMatrices);
     }
     private void SetupCamera()
     {

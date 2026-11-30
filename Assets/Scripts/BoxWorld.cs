@@ -6,6 +6,7 @@ using UnityEngine;
 public class BoxWorld
 {
     public List<Matrix4x4> Matrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> SpikeMatrices { get; } = new List<Matrix4x4>();
     public int PlayerId { get; private set; } = -1;
 
     private readonly float width;
@@ -35,6 +36,18 @@ public class BoxWorld
     public void CreateBox(Vector3 position, Vector3 scale)
     {
         AddBox(position, Quaternion.identity, scale, ScaledSize(scale), isPlayer: false);
+    }
+
+    public void CreateSpike(Vector3 position, Vector3 scale, Vector3 rotation)
+    {
+        Quaternion rot = Quaternion.Euler(rotation);
+
+        Vector3 hitboxSize = ScaledSize(scale) * 0.7f; // smaller hitbox for spikes
+        int spikeId = CollisionManager.Instance.RegisterCollider(position, hitboxSize, isPlayer: false, isHazard: true);
+
+        Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.Euler(rotation), scale);
+        SpikeMatrices.Add(matrix);
+        CollisionManager.Instance.UpdateMatrix(spikeId, matrix);
     }
 
     // public void SpawnRandomBoxes(int count, Vector2 xRange, Vector2 yRange, float z)
