@@ -12,10 +12,10 @@ public class BoxWorld
     public List<Matrix4x4> InvincibilityPowerupMatrices { get; } = new List<Matrix4x4>();
 
     public List<Matrix4x4> FireballMatrices { get; } = new List<Matrix4x4>();
-    private List<Vector4> fireballIds = new List<Vector4>(); // Store fireball positions and directions as Vector4 (x, y, z, direction)
+    private List<Vector4> fireballIds = new List<Vector4>(); 
 
     public List<Matrix4x4> EnemyMatrices { get; } = new List<Matrix4x4>();
-
+    private readonly List<Vector4> enemyData = new List<Vector4>(); 
 
     public int PlayerId { get; private set; } = -1;
 
@@ -24,13 +24,11 @@ public class BoxWorld
     private readonly float depth;
     private int playerMatrixIndex = -1;
 
-    //ids are for the colliders in the CollisionManager, not the matrices in this class
-    private readonly List<int> spikeIds = new List<int>(); // List to hold the IDs of spike colliders
-    private readonly List<int> powerUpIds = new List<int>(); // List to hold the IDs of power-up colliders
-    private readonly List<int> fireballPowerupIds = new List<int>(); // List to hold the IDs of fireball power-up colliders
-    private readonly List<int> extraLifePowerupIds = new List<int>(); // List to hold the IDs of extra life power-up colliders
-    private readonly List<int> invincibilityPowerupIds = new List<int>(); // List to hold the IDs of invincibility power-up colliders
-    private readonly List<int> enemyIds = new List<int>(); // Store enemy IDs for collision checks
+    private readonly List<int> spikeIds = new List<int>(); 
+    private readonly List<int> fireballPowerupIds = new List<int>(); 
+    private readonly List<int> extraLifePowerupIds = new List<int>(); 
+    private readonly List<int> invincibilityPowerupIds = new List<int>(); 
+    private readonly List<int> enemyIds = new List<int>(); 
 
     public BoxWorld(float width, float height, float depth)
     {
@@ -60,12 +58,12 @@ public class BoxWorld
     {
         Quaternion rot = Quaternion.Euler(rotation);
 
-        Vector3 hitboxSize = ScaledSize(scale) * 0.7f; // smaller hitbox for spikes
+        Vector3 hitboxSize = ScaledSize(scale) * 0.7f; 
         int spikeId = CollisionManager.Instance.RegisterCollider(position, hitboxSize, isPlayer: false, isHazard: true);
 
         Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.Euler(rotation), scale);
         SpikeMatrices.Add(matrix);
-        spikeIds.Add(spikeId); // Store the spike ID for later updates
+        spikeIds.Add(spikeId); 
         CollisionManager.Instance.UpdateMatrix(spikeId, matrix);
     }
 
@@ -96,7 +94,7 @@ public class BoxWorld
     public void CreateEnemy(Vector3 position, Vector3 scale)
     {
         int enemyId = CollisionManager.Instance.RegisterCollider(position, ScaledSize(scale), isPlayer: false, isHazard: true, isEnemy: true);
-
+        enemyData.Add(new Vector4(position.x, position.y, position.z, 1f)); 
         Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
         EnemyMatrices.Add(matrix);
         enemyIds.Add(enemyId);
@@ -121,8 +119,11 @@ public class BoxWorld
             return;
         }
 
-        if (RemoveFromList(id, enemyIds, EnemyMatrices))
+        int enemyIndex = enemyIds.IndexOf(id);
+        if (enemyIndex >= 0)
         {
+            enemyData.RemoveAt(enemyIndex);
+            RemoveFromList(id, enemyIds, EnemyMatrices);
             return;
         }
 
@@ -144,8 +145,77 @@ public class BoxWorld
 
     public void SpawnFireball(Vector3 position, float direction)
     {
-        fireballIds.Add(new Vector4(position.x, position.y, position.z, direction)); // Store the fireball's position
-        FireballMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * 0.4f)); // Store the fireball's matrix
+        fireballIds.Add(new Vector4(position.x, position.y, position.z, direction)); 
+        FireballMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * 0.4f)); 
+    }
+
+    public void UpdateEnemies(float deltaTime, float speed = 5f)
+    {
+        for (int i = 0; i < enemyData.Count; i++)
+        {
+            Vector4 data = enemyData[i];
+            int enemyId = enemyIds[i];
+            Vector3 scale = EnemyMatrices[i].lossyScale;
+            Vector3 size = ScaledSize(scale);
+            float enemyBottom = data.y - size.y * 0.5f;
+
+            float enemyMovement = data.w * speed * deltaTime;
+            Vector3 nextPosition = new Vector3(data.x + enemyMovement, data.y, data.z);
+
+            bool hitObstacle = false;
+            if (CollisionManager.Instance.CheckCollision(enemyId, nextPosition, out var hitIds))
+            {
+                for (int j = 0; j < hitIds.Count; j++)
+                {
+                    int hitId = hitIds[j];
+                    if (hitId == PlayerId || hitId == enemyId || CollisionManager.Instance.GetPowerUpType(hitId) != PowerUpType.None)
+                    {
+                        continue;
+                    }
+
+                    if (CollisionManager.Instance.TryGetBounds(hitId, out var otherBounds) &&
+                        otherBounds.Max.y <= enemyBottom + 0.05f)
+                    {
+                        continue; 
+                    }
+
+                    hitObstacle = true;
+                    break;
+                }
+            }
+            bool hasGroundAhead = false;
+            Vector3 groundCheckPos = new Vector3(nextPosition.x + data.w * (size.x * 0.5f), data.y - 0.5f, data.z);
+            if (CollisionManager.Instance.CheckCollision(enemyId, groundCheckPos, out var groundHits))
+            {
+                for (int j = 0; j < groundHits.Count; j++)
+                {
+                    int hitId = groundHits[j];
+                    if (hitId != PlayerId && hitId != enemyId &&
+                        !CollisionManager.Instance.isHazard(hitId) &&
+                        CollisionManager.Instance.GetPowerUpType(hitId) == PowerUpType.None)
+                    {
+                        hasGroundAhead = true;
+                        break;
+                    }
+                }
+            }
+
+            if (hitObstacle || !hasGroundAhead)
+            {
+                data.w = -data.w;
+            }
+            else
+            {
+                data.x = nextPosition.x;
+            }
+
+            enemyData[i] = data;
+
+            Vector3 finalPosition = new Vector3(data.x, data.y, data.z);
+            EnemyMatrices[i] = Matrix4x4.TRS(finalPosition, Quaternion.identity, scale);
+            CollisionManager.Instance.UpdateCollider(enemyId, finalPosition, size);
+            CollisionManager.Instance.UpdateMatrix(enemyId, EnemyMatrices[i]);
+        }
     }
 
     public void UpdateFireballs(float deltaTime)
@@ -153,7 +223,7 @@ public class BoxWorld
         for (int i = fireballIds.Count - 1; i >= 0; i--)
         {
             Vector4 fireballData = fireballIds[i];
-            fireballData.x += fireballData.w * 15f * deltaTime; // Move the fireball based on its direction and speed
+            fireballData.x += fireballData.w * 15f * deltaTime; 
             Vector3 position = new Vector3(fireballData.x, fireballData.y, fireballData.z);
 
             bool isBlocked = false;
@@ -175,14 +245,14 @@ public class BoxWorld
                 }
             }
 
-            if (isBlocked || Mathf.Abs(fireballData.x) > 200f) // Remove fireball if it goes out of bounds
+            if (isBlocked || Mathf.Abs(fireballData.x) > 200f) 
             {
                 fireballIds.RemoveAt(i);
                 FireballMatrices.RemoveAt(i);
             }
             else
             {
-                fireballIds[i] = fireballData; // Update the fireball's position
+                fireballIds[i] = fireballData; 
                 FireballMatrices[i] = Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * 0.4f); // Update the fireball's matrix
             }
 

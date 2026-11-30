@@ -150,4 +150,9 @@ public class CollisionManager : MonoBehaviour
         }
         return Matrix4x4.identity;
     }
+
+    public bool TryGetBounds(int id, out AABBBounds bounds)
+    {
+        return _colliders.TryGetValue(id, out bounds);
+    }
 }

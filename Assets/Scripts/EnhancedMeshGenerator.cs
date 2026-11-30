@@ -11,6 +11,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     
     [Header("Rendering")]
     public Material material;
+    public Material enemyMaterial;
     public Material spikeMaterial;
     public Material powerUpMaterial;
     public Material fireballMaterial;
@@ -135,6 +136,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         {
             if (player != null && world != null)
             {
+                world.UpdateEnemies(Time.deltaTime);
                 world.UpdatePowerUps(Time.deltaTime);
                 world.UpdateFireballs(Time.deltaTime);
                 player.Tick(Time.deltaTime);
@@ -177,6 +179,22 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 {
                     editModeSpikeMatrices.Add(Matrix4x4.TRS(position, Quaternion.Euler(shape.rotation), shape.scale));
                 }
+                else if (shape.powerUpType == PowerUpType.Fireball)
+                {
+                    editModeFireballPowerUpMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                }
+                else if (shape.powerUpType == PowerUpType.ExtraLife)
+                {
+                    editModeExtraLifePowerUpMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                }
+                else if (shape.powerUpType == PowerUpType.Invincibility)
+                {
+                    editModeInvincibilityPowerUpMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                }
+                else if (shape.isEnemy)
+                {
+                    editModeEnemyMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                }
                 else
                 {
                     editModeMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
@@ -198,7 +216,9 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         boxRenderer = new InstancedBoxRenderer(cubeMesh, material);
         spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), spikeMaterial != null ? spikeMaterial : material);
-        enemyRenderer = new InstancedBoxRenderer(cubeMesh, spikeMaterial != null ? spikeMaterial : material); // Using spikeMaterial for enemies as a placeholder
+        enemyRenderer = new InstancedBoxRenderer(
+            cubeMesh,
+            enemyMaterial != null ? enemyMaterial : (spikeMaterial != null ? spikeMaterial : material));
         fireballRenderer = new InstancedBoxRenderer(cubeMesh, fireballMaterial != null ? fireballMaterial : material);
 
         fireballPowerUpRenderer = new InstancedBoxRenderer( 
