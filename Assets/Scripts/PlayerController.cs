@@ -30,6 +30,7 @@ public class PlayerController
     private float facingDirection = 1f; // 1 for right, -1 for left
     private float invincibilityTimer = 0f;
 
+    public const int MaxLives = 999;
     public int Health => health;
     public bool IsHurt { get; private set; }
     public bool HasFireballPowerup => hasFireballPowerup;
@@ -217,7 +218,7 @@ public class PlayerController
                     }
                     else if (powerUp == PowerUpType.ExtraLife)
                     {
-                        health++;
+                        health = Mathf.Min(health + 1, MaxLives);
                     }
                     else if (powerUp == PowerUpType.Invincibility)
                     {

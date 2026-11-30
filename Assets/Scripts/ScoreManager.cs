@@ -8,6 +8,8 @@ public class ScoreManager : MonoBehaviour
     public int Score { get; private set; }
     public event Action<int> ScoreChanged;
 
+    public const int MaxScore = 999_999_999;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -31,7 +33,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (amount < 0) return;
 
-        Score += amount;
+        Score += Mathf.Min(amount, MaxScore - Score);
         ScoreChanged?.Invoke(Score);
     }
 
