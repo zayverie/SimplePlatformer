@@ -188,9 +188,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1744544749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 573.3333, y: -150}
   m_SizeDelta: {x: 800, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &297888362
@@ -654,9 +654,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1744544749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1820, y: -150}
   m_SizeDelta: {x: 1000, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &674041781
@@ -789,12 +789,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnhancedMeshGenerator
   material: {fileID: 2100000, guid: 6050b35fbb190c047ac4ef2dcd67247c, type: 2}
-  checkpointMaterial: {fileID: 2100000, guid: d4810286a2714c7dba99c6dbc966e7ea, type: 2}
   groundMaterial: {fileID: 2100000, guid: 193829935211e4148a0c4e316b3c5ca7, type: 2}
   enemyMaterial: {fileID: 2100000, guid: 5a9401cc8cae11741a26af1a356c9ca6, type: 2}
   spikeMaterial: {fileID: 2100000, guid: 193829935211e4148a0c4e316b3c5ca7, type: 2}
   powerUpMaterial: {fileID: 2100000, guid: e92f4d87e4f273347bf706c420805cb8, type: 2}
   fireballMaterial: {fileID: 2100000, guid: f478a6c02c0142c4a8674e671542b911, type: 2}
+  goalMaterial: {fileID: 2100000, guid: e92f4d87e4f273347bf706c420805cb8, type: 2}
+  checkpointMaterial: {fileID: 2100000, guid: d4810286a2714c7dba99c6dbc966e7ea, type: 2}
   instanceCount: 100
   width: 1
   height: 1
@@ -826,6 +827,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Border2
     position: {x: 99.3, y: 42.7, z: 0}
     scale: {x: 1.28, y: 100, z: 0.81}
@@ -834,6 +839,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -55, y: 1, z: 0}
     scale: {x: 2.95, y: 1, z: 0.81}
@@ -842,6 +851,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -52, y: 1.5, z: 0}
     scale: {x: 2.95, y: 2.5, z: 0.81}
@@ -850,6 +863,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -48, y: 2, z: 0}
     scale: {x: 1.5, y: 3.5, z: 0.81}
@@ -858,6 +875,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -44, y: 2.5, z: 0}
     scale: {x: 1.5, y: 4.5, z: 0.81}
@@ -866,6 +887,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -40, y: 3, z: 0}
     scale: {x: 1.5, y: 5.5, z: 0.81}
@@ -874,6 +899,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: 0, y: 15, z: 0}
     scale: {x: 1.5, y: 30, z: 0.81}
@@ -882,6 +911,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -2.73, y: 2.5, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -890,6 +923,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -9, y: 5, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -898,6 +935,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -2.73, y: 7.5, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -906,6 +947,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -9, y: 10, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -914,6 +959,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -2.73, y: 12.5, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -922,6 +971,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -9, y: 15, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -930,6 +983,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -2.73, y: 17.5, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -938,6 +995,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -9, y: 20, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -946,6 +1007,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -2.73, y: 22.5, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -954,6 +1019,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -9, y: 25, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -962,6 +1031,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: -2.73, y: 27.5, z: 0}
     scale: {x: 4, y: 1, z: 0.81}
@@ -970,6 +1043,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: 43.3, y: 27.5, z: 0}
     scale: {x: 85, y: 1, z: 0.81}
@@ -978,6 +1055,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: 56.1, y: 20.5, z: 0}
     scale: {x: 85, y: 1, z: 0.81}
@@ -986,6 +1067,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: 43.3, y: 13.5, z: 0}
     scale: {x: 85, y: 1, z: 0.81}
@@ -994,6 +1079,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
     position: {x: 56.1, y: 6.5, z: 0}
     scale: {x: 85, y: 1, z: 0.81}
@@ -1002,14 +1091,22 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Box
-    position: {x: 98.4, y: 3, z: 0}
+    position: {x: 96.9, y: 3, z: 0}
     scale: {x: 3.2, y: 4.86, z: 0.81}
     rotation: {x: 0, y: 0, z: 0}
     isSpike: 0
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 1
+    isCheckpoint: 0
   - name: Ground
     position: {x: -73, y: -0.3, z: 0}
     scale: {x: 51.3, y: 1, z: 0.81}
@@ -1018,6 +1115,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Ground
     position: {x: 29, y: -0.3, z: 0}
     scale: {x: 139.4, y: 1, z: 0.81}
@@ -1026,6 +1127,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -80, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1034,6 +1139,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -77, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1042,6 +1151,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -74, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1050,6 +1163,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -71, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1058,6 +1175,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -68, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1066,6 +1187,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -65, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1074,6 +1199,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -62, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1082,6 +1211,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike0
     position: {x: -59, y: 0.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1090,6 +1223,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 1.18, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1098,6 +1235,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 3.5, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1106,6 +1247,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 5, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1114,6 +1259,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 6.5, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1122,6 +1271,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 8.6, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1130,6 +1283,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 10.17, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1138,6 +1295,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 11.57, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1146,6 +1307,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 13.7, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1154,6 +1319,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 15, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1162,6 +1331,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 16.4, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1170,6 +1343,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 18.8, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1178,6 +1355,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 20, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1186,6 +1367,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 21.4, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1194,6 +1379,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 23.8, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1202,6 +1391,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 25, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1210,6 +1403,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -1.2, y: 26.3, z: 0}
     scale: {x: 1, y: 1.5, z: 0.81}
@@ -1218,6 +1415,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -5.02, y: 27.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1226,6 +1427,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -5.02, y: 22.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1234,6 +1439,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -5.02, y: 17.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1242,6 +1451,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -5.02, y: 12.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1250,6 +1463,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -5.02, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1258,6 +1475,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike90
     position: {x: -5.02, y: 2.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1266,6 +1487,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike-90
     position: {x: -38, y: 5, z: 0}
     scale: {x: 1, y: 4, z: 0.81}
@@ -1274,6 +1499,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike-90
     position: {x: -38, y: 3.5, z: 0}
     scale: {x: 1, y: 4, z: 0.81}
@@ -1282,6 +1511,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike-90
     position: {x: -38, y: 2, z: 0}
     scale: {x: 1, y: 4, z: 0.81}
@@ -1290,6 +1523,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike180
     position: {x: -4.05, y: 26, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
@@ -1298,6 +1535,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike180
     position: {x: -4.05, y: 21, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
@@ -1306,6 +1547,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike180
     position: {x: -4.05, y: 16, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
@@ -1314,6 +1559,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike180
     position: {x: -4.05, y: 11, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
@@ -1322,6 +1571,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Spike180
     position: {x: -4.17, y: 6, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
@@ -1330,14 +1583,22 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Extra Life
-    position: {x: -91.4, y: 1.65, z: 0}
+    position: {x: 17.45, y: 15.77, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
     rotation: {x: 0, y: 0, z: 180}
     isSpike: 0
     powerUpType: 2
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Invincibility
     position: {x: -27.4, y: 1.65, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
@@ -1346,14 +1607,22 @@ MonoBehaviour:
     powerUpType: 3
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Fireball
-    position: {x: -89.19, y: 1.65, z: 0}
+    position: {x: 0, y: 31.5, z: 0}
     scale: {x: 1, y: 2.5, z: 0.81}
     rotation: {x: 0, y: 0, z: 180}
     isSpike: 0
-    powerUpType: 0
+    powerUpType: 1
     isEnemy: 0
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 5.5, y: 28.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1362,6 +1631,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 42.36, y: 28.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1370,6 +1643,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 83.5, y: 28.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1378,6 +1655,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 17.04, y: 21.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1386,6 +1667,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 51.5, y: 21.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1394,6 +1679,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 95.4, y: 21.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1402,6 +1691,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 7.92, y: 14.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1410,6 +1703,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 42.26, y: 14.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1418,6 +1715,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 82.66, y: 14.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1426,6 +1727,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 93.9, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1434,6 +1739,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 51.8, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1442,6 +1751,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 18.8, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1450,6 +1763,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 3.5, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1458,6 +1775,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 48.26, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1466,6 +1787,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: 94.06, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1474,6 +1799,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: -34, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1482,6 +1811,10 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
   - name: Enemy
     position: {x: -12.4, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1490,6 +1823,226 @@ MonoBehaviour:
     powerUpType: 0
     isEnemy: 1
     enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 15.1, y: 30.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 44.7, y: 30.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 71.2, y: 30.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 87.9, y: 23.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: -90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 55.6, y: 23.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 1
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 22.9, y: 23.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 1
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 11.18, y: 16.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 1
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 45.6, y: 16.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 76.9, y: 16.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 88.1, y: 9.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 55.8, y: 9.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 1
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 22.9, y: 9.5, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 1
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 11.51, y: 2.7, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 1
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 45.8, y: 2.7, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 77, y: 2.7, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: -83.5, y: 2.7, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Checkpoint
+    position: {x: -27.4, y: 7.7, z: 0}
+    scale: {x: 1, y: 15, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 1
+  - name: Checkpoint
+    position: {x: 0, y: 35.5, z: 0}
+    scale: {x: 1, y: 15, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 1
   fireballPowerupMaterial: {fileID: 2100000, guid: f478a6c02c0142c4a8674e671542b911, type: 2}
   extraLifePowerupMaterial: {fileID: 2100000, guid: e92f4d87e4f273347bf706c420805cb8, type: 2}
   invincibilityPowerupMaterial: {fileID: 2100000, guid: 0aa7068d3302bae4e8fb692afd98e8b1, type: 2}
@@ -1540,9 +2093,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1644899467}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 375, y: -75}
   m_SizeDelta: {x: 750, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &787855680
@@ -1831,6 +2384,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &910000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 11400000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: musicClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0fa0f4bcb186b554c8512737d53c4bdd, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: jump
+      value: 
+      objectReference: {fileID: 8300000, guid: 79964d2d0860d274d97fc5b95a7caa46, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: death
+      value: 
+      objectReference: {fileID: 8300000, guid: 9050f41e45651ff46b4a3d2dc1c30844, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: landing
+      value: 
+      objectReference: {fileID: 8300000, guid: 505f8938dda528b4a867a6e3639a82d3, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: fireball
+      value: 
+      objectReference: {fileID: 8300000, guid: b88cfb51633e55140b5d11e2cad8ecc7, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: footstep
+      value: 
+      objectReference: {fileID: 8300000, guid: 1c47d8f96ec53304eb92731ef1a2e53a, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: menuClick
+      value: 
+      objectReference: {fileID: 8300000, guid: 445307748141c13498a8b70b4eaa3e2d, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: enemySquash
+      value: 
+      objectReference: {fileID: 8300000, guid: 05aceabb4471b834abe6610612ce3dd4, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: shieldBreak
+      value: 
+      objectReference: {fileID: 8300000, guid: 23aa099f905c5e3439cf361708e80e1e, type: 3}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: audioManager
+      value: 
+      objectReference: {fileID: 910000002}
+    - target: {fileID: 11400003, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+      propertyPath: powerUpPickup
+      value: 
+      objectReference: {fileID: 8300000, guid: bcdbb9a750cb4b444a8edc73e651825e, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+--- !u!114 &910000002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 11400000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
+  m_PrefabInstance: {fileID: 910000001}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a03657acecbd476499dc4d5987d4699b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
 --- !u!1 &1059440414
 GameObject:
   m_ObjectHideFlags: 0
@@ -2061,9 +2682,9 @@ RectTransform:
   - {fileID: 1707643949}
   m_Father: {fileID: 1645692675}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 750, y: -141.25}
   m_SizeDelta: {x: 1500, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1138741923
@@ -2355,9 +2976,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1406939401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 375, y: -75}
   m_SizeDelta: {x: 750, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1348685429
@@ -2493,9 +3114,9 @@ RectTransform:
   - {fileID: 1520680913}
   m_Father: {fileID: 1645692675}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 750, y: -576.25}
   m_SizeDelta: {x: 1500, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1406939402
@@ -2693,9 +3314,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1406939401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1125, y: -75}
   m_SizeDelta: {x: 750, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1520680914
@@ -2816,7 +3437,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1531889378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3240,9 +3861,9 @@ RectTransform:
   - {fileID: 1787562184}
   m_Father: {fileID: 1645692675}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 750, y: -858.75}
   m_SizeDelta: {x: 1500, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1644899468
@@ -3570,9 +4191,9 @@ RectTransform:
   - {fileID: 798115708}
   m_Father: {fileID: 1138741922}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1150, y: -75}
   m_SizeDelta: {x: 700, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1707643950
@@ -3689,9 +4310,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1744544749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 3166.6665, y: -150}
   m_SizeDelta: {x: 1000, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1726987360
@@ -3891,9 +4512,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1645692675}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 750, y: -358.75}
   m_SizeDelta: {x: 1500, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1753757831
@@ -4016,9 +4637,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1644899467}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1125, y: -75}
   m_SizeDelta: {x: 750, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1787562185
@@ -4280,9 +4901,9 @@ RectTransform:
   - {fileID: 1471065581}
   m_Father: {fileID: 1138741922}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 350, y: -75}
   m_SizeDelta: {x: 700, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2118904718
@@ -4367,29 +4988,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118904716}
   m_CullTransparentMesh: 1
---- !u!1001 &910000001
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
---- !u!4 &910000002 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400000, guid: 3010c9a103724fc7ae3eef19020dae5e, type: 3}
-  m_PrefabInstance: {fileID: 910000001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 910000002}
+  - {fileID: 910000001}
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
