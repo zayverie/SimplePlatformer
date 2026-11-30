@@ -7,8 +7,16 @@ public class BoxWorld
 {
     public List<Matrix4x4> Matrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> SpikeMatrices { get; } = new List<Matrix4x4>();
-    public List<Matrix4x4> PowerUpMatrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> FireballPowerupMatrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> ExtraLifePowerupMatrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> InvincibilityPowerupMatrices { get; } = new List<Matrix4x4>();
+
     public List<Matrix4x4> FireballMatrices { get; } = new List<Matrix4x4>();
+    private List<Vector4> fireballIds = new List<Vector4>(); // Store fireball positions and directions as Vector4 (x, y, z, direction)
+
+    public List<Matrix4x4> EnemyMatrices { get; } = new List<Matrix4x4>();
+
+
     public int PlayerId { get; private set; } = -1;
 
     private readonly float width;
@@ -19,8 +27,10 @@ public class BoxWorld
     //ids are for the colliders in the CollisionManager, not the matrices in this class
     private readonly List<int> spikeIds = new List<int>(); // List to hold the IDs of spike colliders
     private readonly List<int> powerUpIds = new List<int>(); // List to hold the IDs of power-up colliders
-    private readonly List<Vector4> fireballIds = new List<Vector4>(); // List to hold the IDs of fireball colliders
-
+    private readonly List<int> fireballPowerupIds = new List<int>(); // List to hold the IDs of fireball power-up colliders
+    private readonly List<int> extraLifePowerupIds = new List<int>(); // List to hold the IDs of extra life power-up colliders
+    private readonly List<int> invincibilityPowerupIds = new List<int>(); // List to hold the IDs of invincibility power-up colliders
+    private readonly List<int> enemyIds = new List<int>(); // Store enemy IDs for collision checks
 
     public BoxWorld(float width, float height, float depth)
     {
@@ -64,9 +74,23 @@ public class BoxWorld
         int powerUpId = CollisionManager.Instance.RegisterCollider(position, ScaledSize(scale), isPlayer: false, isHazard: false, powerUp: powerUpType);
 
         Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
-        PowerUpMatrices.Add(matrix);
-        powerUpIds.Add(powerUpId); // Store the power-up ID for later updates
         CollisionManager.Instance.UpdateMatrix(powerUpId, matrix);
+
+        if (powerUpType == PowerUpType.Fireball)
+        {
+            FireballPowerupMatrices.Add(matrix);
+            fireballPowerupIds.Add(powerUpId);
+        }
+        else if (powerUpType == PowerUpType.ExtraLife)
+        {
+            ExtraLifePowerupMatrices.Add(matrix);
+            extraLifePowerupIds.Add(powerUpId);
+        }
+        else if (powerUpType == PowerUpType.Invincibility)
+        {
+            InvincibilityPowerupMatrices.Add(matrix);
+            invincibilityPowerupIds.Add(powerUpId);
+        }
     }
 
     public void CreateEnemy(Vector3 position, Vector3 scale)
@@ -74,27 +98,48 @@ public class BoxWorld
         int enemyId = CollisionManager.Instance.RegisterCollider(position, ScaledSize(scale), isPlayer: false, isHazard: true, isEnemy: true);
 
         Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
+        EnemyMatrices.Add(matrix);
+        enemyIds.Add(enemyId);
         CollisionManager.Instance.UpdateMatrix(enemyId, matrix);
     }
 
     public void RemoveObject(int id)
     {
         int spikeIndex = spikeIds.IndexOf(id);
-        if (spikeIndex >= 0)
+        if (RemoveFromList(id, spikeIds, SpikeMatrices))
         {
-            spikeIds.RemoveAt(spikeIndex);
-            SpikeMatrices.RemoveAt(spikeIndex);
-            CollisionManager.Instance.RemoveCollider(id);
+            return;
+        }   
+
+        if (RemoveFromList(id, fireballPowerupIds, FireballPowerupMatrices))
+        {
             return;
         }
 
-        int powerUpIndex = powerUpIds.IndexOf(id);
-        if (powerUpIndex >= 0)
+        if (RemoveFromList(id, extraLifePowerupIds, ExtraLifePowerupMatrices))
         {
-            powerUpIds.RemoveAt(powerUpIndex);
-            PowerUpMatrices.RemoveAt(powerUpIndex);
-            CollisionManager.Instance.RemoveCollider(id);
+            return;
         }
+
+        if (RemoveFromList(id, enemyIds, EnemyMatrices))
+        {
+            return;
+        }
+
+        RemoveFromList(id, invincibilityPowerupIds, InvincibilityPowerupMatrices);
+    }
+
+    private bool RemoveFromList(int id, List<int> idList, List<Matrix4x4> matrices)
+    {
+        int index = idList.IndexOf(id);
+        if (index < 0)
+        {
+            return false;
+        }
+        idList.RemoveAt(index);
+        matrices.RemoveAt(index);
+        CollisionManager.Instance.RemoveCollider(id);
+        return true;
     }
 
     public void SpawnFireball(Vector3 position, float direction)
@@ -117,11 +162,11 @@ public class BoxWorld
                 for (int j = 0; j < hitIds.Count; j++)
                 {
                     int id = hitIds[j];
-                    if (id == PlayerId) // Ignore collision with the player
+                    if (id == PlayerId || CollisionManager.Instance.GetPowerUpType(id) != PowerUpType.None)
                     {
-                        continue; // Skip if it's not a hazard or power-up
+                        continue; 
                     }
-
+    
                     if (CollisionManager.Instance.isEnemy(id))
                     {
                         RemoveObject(id);
@@ -141,6 +186,26 @@ public class BoxWorld
                 FireballMatrices[i] = Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * 0.4f); // Update the fireball's matrix
             }
 
+        }
+    }
+
+    public void UpdatePowerUps(float deltaTime, float spinSpeed = 120f)
+    {
+        Matrix4x4 spinPowerUps = Matrix4x4.Rotate(Quaternion.Euler(0f, spinSpeed * deltaTime, 0f));
+
+        for (int i = 0; i < FireballPowerupMatrices.Count; i++)
+        {
+            FireballPowerupMatrices[i] *= spinPowerUps;
+        }
+
+        for (int i = 0; i < ExtraLifePowerupMatrices.Count; i++)
+        {
+            ExtraLifePowerupMatrices[i] *= spinPowerUps;
+        }
+
+        for (int i = 0; i < InvincibilityPowerupMatrices.Count; i++)
+        {
+            InvincibilityPowerupMatrices[i] *= spinPowerUps;
         }
     }
 

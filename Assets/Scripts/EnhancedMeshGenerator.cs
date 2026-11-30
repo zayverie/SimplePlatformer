@@ -49,12 +49,23 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private PlayerController player;
     private InstancedBoxRenderer boxRenderer;
     private InstancedBoxRenderer spikeRenderer;
-    private InstancedBoxRenderer powerUpRenderer;
+    private InstancedBoxRenderer enemyRenderer;
     private InstancedBoxRenderer fireballRenderer;
+    private InstancedBoxRenderer fireballPowerUpRenderer;
+    private InstancedBoxRenderer extraLifePowerUpRenderer;
+    private InstancedBoxRenderer invincibilityPowerUpRenderer;
 
     private readonly List<Matrix4x4> editModeMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeSpikeMatrices = new List<Matrix4x4>();
+    private readonly List<Matrix4x4> editModeEnemyMatrices = new List<Matrix4x4>();
+    private readonly List<Matrix4x4> editModeFireballPowerUpMatrices = new List<Matrix4x4>();
+    private readonly List<Matrix4x4> editModeExtraLifePowerUpMatrices = new List<Matrix4x4>();
+    private readonly List<Matrix4x4> editModeInvincibilityPowerUpMatrices = new List<Matrix4x4>();
 
+    [Header("Power-Up Visuals")]
+    public Material fireballPowerupMaterial;
+    public Material extraLifePowerupMaterial;
+    public Material invincibilityPowerupMaterial;
     void Awake()
     {
         instance = this;
@@ -67,6 +78,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         if (!Application.isPlaying) return; // don't run the rest of Start() in edit mode
 
         SetupCamera();
+        InitializeRenderers();
 
         renderingCamera = cameraFollow.GetComponent<Camera>();
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
@@ -74,7 +86,6 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         boxRenderer = new InstancedBoxRenderer(mesh, material);
         spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), activeSpikeMaterial);
-        powerUpRenderer = new InstancedBoxRenderer(mesh, powerUpMaterial != null ? powerUpMaterial : material);
         fireballRenderer = new InstancedBoxRenderer(mesh, fireballMaterial != null ? fireballMaterial : material);
 
         world = new BoxWorld(width, height, depth);
@@ -117,23 +128,23 @@ public class EnhancedMeshGenerator : MonoBehaviour
         if (boxRenderer == null)
         {
             if(material == null) return;
-            Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
-            boxRenderer = new InstancedBoxRenderer(mesh, material);
-            spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), spikeMaterial != null ? spikeMaterial : material);
-            powerUpRenderer = new InstancedBoxRenderer(mesh, powerUpMaterial != null ? powerUpMaterial : material);
-            fireballRenderer = new InstancedBoxRenderer(mesh, fireballMaterial != null ? fireballMaterial : material);
+            InitializeRenderers();
         }
 
         if (Application.isPlaying)
         {
             if (player != null && world != null)
             {
+                world.UpdatePowerUps(Time.deltaTime);
                 world.UpdateFireballs(Time.deltaTime);
                 player.Tick(Time.deltaTime);
                 boxRenderer.Render(world.Matrices, renderingCamera);
                 spikeRenderer.Render(world.SpikeMatrices, renderingCamera);
-                powerUpRenderer.Render(world.PowerUpMatrices, renderingCamera);
+                enemyRenderer.Render(world.EnemyMatrices, renderingCamera);
                 fireballRenderer.Render(world.FireballMatrices, renderingCamera);
+                fireballPowerUpRenderer.Render(world.FireballPowerupMatrices, renderingCamera);
+                extraLifePowerUpRenderer.Render(world.ExtraLifePowerupMatrices, renderingCamera);
+                invincibilityPowerUpRenderer.Render(world.InvincibilityPowerupMatrices, renderingCamera);
             }
         }
         else
@@ -147,6 +158,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     {
         editModeMatrices.Clear();
         editModeSpikeMatrices.Clear();
+        editModeFireballPowerUpMatrices.Clear();
+        editModeExtraLifePowerUpMatrices.Clear();
+        editModeInvincibilityPowerUpMatrices.Clear();
+        editModeEnemyMatrices.Clear();
 
         editModeMatrices.Add(Matrix4x4.TRS(     
             new Vector3(0, groundY, constantZPosition),  
@@ -170,6 +185,31 @@ public class EnhancedMeshGenerator : MonoBehaviour
         }
         boxRenderer.Render(editModeMatrices);
         spikeRenderer.Render(editModeSpikeMatrices);
+        fireballPowerUpRenderer.Render(editModeFireballPowerUpMatrices);
+        extraLifePowerUpRenderer.Render(editModeExtraLifePowerUpMatrices);
+        invincibilityPowerUpRenderer.Render(editModeInvincibilityPowerUpMatrices);
+        enemyRenderer.Render(editModeEnemyMatrices);
+    }
+
+    private void InitializeRenderers()
+    {
+        Mesh cubeMesh = CubeMeshBuilder.Build(width, height, depth);
+        Mesh diamondMesh = PowerUpMeshBuilder.BuildDiamond(width, height, depth);
+
+        boxRenderer = new InstancedBoxRenderer(cubeMesh, material);
+        spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), spikeMaterial != null ? spikeMaterial : material);
+        enemyRenderer = new InstancedBoxRenderer(cubeMesh, spikeMaterial != null ? spikeMaterial : material); // Using spikeMaterial for enemies as a placeholder
+        fireballRenderer = new InstancedBoxRenderer(cubeMesh, fireballMaterial != null ? fireballMaterial : material);
+
+        fireballPowerUpRenderer = new InstancedBoxRenderer( 
+            diamondMesh, fireballPowerupMaterial != null    
+            ? fireballPowerupMaterial : material);
+        extraLifePowerUpRenderer = new InstancedBoxRenderer(    
+            diamondMesh, extraLifePowerupMaterial != null  
+            ? extraLifePowerupMaterial : material);
+        invincibilityPowerUpRenderer = new InstancedBoxRenderer(    
+            diamondMesh, invincibilityPowerupMaterial != null  
+            ? invincibilityPowerupMaterial : material);
     }
     private void SetupCamera()
     {
