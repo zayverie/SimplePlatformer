@@ -2757,6 +2757,21 @@ MonoBehaviour:
   scrollSpeed: 70
   startDelay: 2
   resumeDelay: 1.25
+--- !u!114 &904000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956416494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7338b38d400445d7815637a68f164bca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BestRecordDisplay
+  bestRecord: {fileID: 23044705}
+  bestScoreTxt: {fileID: 191188532}
+  bestTimeTxt: {fileID: 1655804748}
 --- !u!1001 &910000001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4665,7 +4680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.45490196, g: 0.45490196, b: 0.45490196, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6222,21 +6237,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2136877375}
   m_CullTransparentMesh: 1
---- !u!114 &904000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956416494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7338b38d400445d7815637a68f164bca, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::BestRecordDisplay
-  bestRecord: {fileID: 23044705}
-  bestScoreTxt: {fileID: 191188532}
-  bestTimeTxt: {fileID: 1655804748}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
