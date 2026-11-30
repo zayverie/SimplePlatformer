@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Only job: read input, apply gravity, and move the player against CollisionManager.
@@ -20,6 +21,9 @@ public class PlayerController
     private float invulnerabilityAfterHitDuration = 1.0f; // duration of invulnerability after taking damage
     private bool isGrounded;
 
+    public const float FireballShieldDuration = 2f;
+    private float fireballShieldTimer;
+
     private bool hasFireballPowerup = false;
     private float fireTimer = 0f;
     private float facingDirection = 1f; // 1 for right, -1 for left
@@ -27,6 +31,11 @@ public class PlayerController
 
     public int Health => health;
     public bool IsHurt { get; private set; }
+    public bool HasFireballPowerup => hasFireballPowerup;
+    public float InvincibilityTimeRemaining => Mathf.Max(0f, invincibilityTimer);
+    public float ShieldProtectionTimeRemaining => fireballShieldTimer;
+
+    public event Action<PowerUpType> PowerUpCollected;
 
     public PlayerController(BoxWorld world, PlayerCameraFollow cameraFollow, Vector3 startPosition, float speed, float gravity)
     {
@@ -45,6 +54,8 @@ public class PlayerController
         {
             invulnerabilityAfterHitTimer -= deltaTime;
         }
+
+        fireballShieldTimer = Mathf.Max(0f, fireballShieldTimer - deltaTime);
 
         if (invincibilityTimer > 0)
         {
@@ -175,6 +186,16 @@ public class PlayerController
     {
         if (CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out var hitId))
         {
+            // A fall death takes priority over every pickup and protection state.
+            foreach (int id in hitId)
+            {
+                if (CollisionManager.Instance.IsInstaKill(id))
+                {
+                    TakeDamage(health, ignoreProtection: true);
+                    return true;
+                }
+            }
+
             bool blocked = false;
             for (int i = 0; i < hitId.Count; i++)
             {
@@ -200,13 +221,8 @@ public class PlayerController
                     {
                         invincibilityTimer = 8f; 
                     }
+                    PowerUpCollected?.Invoke(powerUp);
                     continue; // skip to the next collider since this one is a power-up
-                }
-
-                if (CollisionManager.Instance.IsInstaKill(id))
-                {
-                    TakeDamage(9999);
-                    return true; // blocked by an insta-kill hazard
                 }
 
                 if (CollisionManager.Instance.isHazard(hitId[i]))
@@ -224,10 +240,7 @@ public class PlayerController
                     }
                     else
                     {
-                        if (invulnerabilityAfterHitTimer <= 0)
-                        {
-                            TakeDamage(1); // reset to start position
-                        }
+                        TakeDamage(1);
                         blocked = true; // blocked by a hazard
                     }
                     continue;
@@ -239,9 +252,32 @@ public class PlayerController
         return false; // no collision, not blocked
     }
 
-    private void TakeDamage(int amount)
+    private void TakeDamage(int amount, bool ignoreProtection = false)
     {
-        if (health <= 0 || IsHurt) return;
+        if (health <= 0) return;
+
+        if (!ignoreProtection)
+        {
+            if (IsHurt || invincibilityTimer > 0f ||
+                invulnerabilityAfterHitTimer > 0f || fireballShieldTimer > 0f)
+            {
+                return;
+            }
+
+            if (hasFireballPowerup)
+            {
+                hasFireballPowerup = false;
+                fireTimer = 0f;
+                fireballShieldTimer = FireballShieldDuration;
+                return;
+            }
+        }
+        else
+        {
+            hasFireballPowerup = false;
+            fireballShieldTimer = 0f;
+            invincibilityTimer = 0f;
+        }
 
         health = Mathf.Max(0, health - amount);
 

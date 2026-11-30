@@ -664,6 +664,9 @@ MonoBehaviour:
   playerStartPosition: {x: -90, y: 10, z: 0}
   movementSpeed: 5
   gravity: 9.8
+  hurtColor: {r: 1, g: 0, b: 0, a: 1}
+  hurtColorDuration: 0.05
+  hurtColorRecoveryDuration: 0.25
   cameraFollow: {fileID: 330585548}
   hurtSequence: {fileID: 1943374886}
   gameManager: {fileID: 1059440415}

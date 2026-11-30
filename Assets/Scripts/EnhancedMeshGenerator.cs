@@ -72,8 +72,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private InstancedBoxRenderer invincibilityPowerUpRenderer;
     private InstancedBoxRenderer playerRenderer;
     private Material playerMaterial;
-    private Color originalPlayerColor;
-    private float hurtColorElapsed;
+    private PlayerVisualFeedback playerFeedback;
 
     private readonly List<Matrix4x4> playerMatrices =
         new List<Matrix4x4>(1) { Matrix4x4.identity };
@@ -147,7 +146,6 @@ public class EnhancedMeshGenerator : MonoBehaviour
         renderingCamera = cameraFollow.GetComponent<Camera>();
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
         playerMaterial = new Material(material);
-        originalPlayerColor = playerMaterial.color;
         playerRenderer = new InstancedBoxRenderer(mesh, playerMaterial);
         Material activeSpikeMaterial = spikeMaterial != null ? spikeMaterial : material;
 
@@ -187,6 +185,12 @@ public class EnhancedMeshGenerator : MonoBehaviour
             }
         }
         player = new PlayerController(world, cameraFollow, playerStart, movementSpeed, gravity);
+        playerFeedback = new PlayerVisualFeedback(
+            playerMaterial, player,
+            (extraLifePowerupMaterial != null ? extraLifePowerupMaterial : material).color,
+            (invincibilityPowerupMaterial != null ? invincibilityPowerupMaterial : material).color,
+            (fireballPowerupMaterial != null ? fireballPowerupMaterial : material).color,
+            hurtColor, hurtColorDuration, hurtColorRecoveryDuration);
         cameraFollow.SetPlayerPosition(playerStart);
     }
 
@@ -221,6 +225,9 @@ public class EnhancedMeshGenerator : MonoBehaviour
                         hurtSequence.Play(player.Health);
                     }
                 }
+                float feedbackDeltaTime = gameManager.IsRunning && !player.IsHurt
+                    ? Time.deltaTime : 0f;
+                playerFeedback.Tick(feedbackDeltaTime);
                 playerMatrices[0] = world.Matrices[world.PlayerMatrixIndex];
 
                 boxRenderer.Render(
@@ -245,6 +252,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
     private void OnDestroy()
     {
+        playerFeedback?.Cleanup();
+
         if (playerMaterial != null)
         {
             Destroy(playerMaterial);
@@ -365,31 +374,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     {
         player?.TickHurtBounce(deltaTime);
 
-        hurtColorElapsed += deltaTime;
-
-        Color targetColor = hurtColor;
-        targetColor.a = originalPlayerColor.a;
-
-        if (hurtColorElapsed < hurtColorDuration)
+        // Both nonfatal life loss and death bounce; shield absorption does not.
+        if (player != null && player.IsHurt)
         {
-            float progress = Interpolate.GetLerpTime(
-                hurtColorElapsed, hurtColorDuration);
-
-            playerMaterial.color = Color.Lerp(
-                originalPlayerColor,
-                targetColor,
-                Ease.OutCubic(progress));
-        }
-        else
-        {
-            float progress = Interpolate.GetLerpTime(
-                hurtColorElapsed - hurtColorDuration,
-                hurtColorRecoveryDuration);
-
-            playerMaterial.color = Color.Lerp(
-                targetColor,
-                originalPlayerColor,
-                Ease.OutCubic(progress));
+            playerFeedback.TickDeathFlash(deltaTime);
         }
     }
 
@@ -401,8 +389,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
             constantZPosition);
 
         player?.Respawn(startPosition);
-        playerMaterial.color = originalPlayerColor;
-        hurtColorElapsed = 0f;
+        playerFeedback.Reset();
     }
 
     private void CompletePlayerHurt()
