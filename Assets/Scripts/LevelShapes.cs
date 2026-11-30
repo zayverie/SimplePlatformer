@@ -1,5 +1,13 @@
 using UnityEngine;
 
+public enum PowerUpType
+{
+    None,
+    Fireball,
+    ExtraLife,
+    Invincibility
+}
+
 [System.Serializable]
 public class LevelShapes
 {
@@ -8,4 +16,6 @@ public class LevelShapes
     public Vector3 scale = Vector3.one;
     public Vector3 rotation = Vector3.zero; // Optional rotation for the shape
     public bool isSpike = false; // Optional flag to mark this shape as a spike
+    public PowerUpType powerUpType = PowerUpType.None; // Optional power-up type for this shape
+    public bool isEnemy = false; // Optional flag to mark this shape as an enemy
 }

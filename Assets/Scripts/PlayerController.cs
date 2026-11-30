@@ -20,6 +20,11 @@ public class PlayerController
     private float invulnerabilityAfterHitDuration = 1.0f; // duration of invulnerability after taking damage
     private bool isGrounded;
 
+    private bool hasFireballPowerup = false;
+    private float fireTimer = 0f;
+    private float facingDirection = 1f; // 1 for right, -1 for left
+    private float starInvincibilityTimer = 0f; // timer for invincibility after collecting a power-up
+
     public PlayerController(BoxWorld world, PlayerCameraFollow cameraFollow, Vector3 startPosition, float speed, float gravity)
     {
         this.world = world;
@@ -34,6 +39,21 @@ public class PlayerController
         if (invulnerabilityAfterHitTimer > 0)
         {
             invulnerabilityAfterHitTimer -= deltaTime;
+        }
+
+        if (starInvincibilityTimer > 0)
+        {
+            starInvincibilityTimer -= deltaTime;
+        }
+
+        if (hasFireballPowerup)
+        {
+            fireTimer -= deltaTime;
+            if (fireTimer <= 0)
+            {
+                fireTimer = 1.5f; // reset timer
+                world.SpawnFireball(position + Vector3.right * (facingDirection * 0.8f), facingDirection);
+            }
         }
 
         CheckGrounded();
@@ -94,6 +114,11 @@ public class PlayerController
         if (Input.GetKey(KeyCode.A)) input -= 1;
         if (Input.GetKey(KeyCode.D)) input += 1;
 
+        if (input != 0)
+        {
+            facingDirection = Mathf.Sign(input); // Update facing direction based on input
+        }
+
         float currentSpeed;
 
         if (isGrounded)
@@ -133,20 +158,53 @@ public class PlayerController
     {
         if (CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out var hitId))
         {
+            bool blocked = false;
             for (int i = 0; i < hitId.Count; i++)
             {
+                int id = hitId[i];
+
+                PowerUpType powerUp = CollisionManager.Instance.GetPowerUpType(id);
+
+                if (powerUp != PowerUpType.None)
+                {
+                    world.RemoveObject(id); // remove the power-up from the world
+                    if (powerUp == PowerUpType.Fireball)
+                    {
+                        hasFireballPowerup = true;
+                        fireTimer = 0f; // reset fire timer
+                    }
+                    else if (powerUp == PowerUpType.ExtraLife)
+                    {
+                        health++;
+                    }
+                    else if (powerUp == PowerUpType.Invincibility)
+                    {
+                        starInvincibilityTimer = 8f; 
+                    }
+                    continue; // skip to the next collider since this one is a power-up
+                }
+
                 if (CollisionManager.Instance.isHazard(hitId[i]))
                 {
-                    if (invulnerabilityAfterHitTimer <= 0)
+                    if (starInvincibilityTimer > 0) // only take damage if not invincible
                     {
-                        TakeDamage(1, EnhancedMeshGenerator.instance.playerStartPosition); // reset to start position
+                        world.RemoveObject(id); // remove the hazard from the world
                     }
-                    return true; // blocked by a collider
+                    else
+                    {
+                        if (invulnerabilityAfterHitTimer <= 0)
+                        {
+                            TakeDamage(1, EnhancedMeshGenerator.instance.playerStartPosition); // reset to start position
+                        }
+                        blocked = true; // blocked by a hazard
+                    }
+                    continue;
                 }
+                blocked = true; // blocked by a non-power-up, non-hazard collider
             }
-            return true;
+            return blocked;
         }
-        return false;
+        return false; // no collision, not blocked
     }
 
     private void TakeDamage(int amount, Vector3 startPosition)

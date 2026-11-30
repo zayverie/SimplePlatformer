@@ -12,6 +12,9 @@ public class EnhancedMeshGenerator : MonoBehaviour
     [Header("Rendering")]
     public Material material;
     public Material spikeMaterial;
+    public Material powerUpMaterial;
+    public Material fireballMaterial;
+
     public int instanceCount = 100;
     public float width = 1f;
     public float height = 1f;
@@ -45,6 +48,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private PlayerController player;
     private InstancedBoxRenderer boxRenderer;
     private InstancedBoxRenderer spikeRenderer;
+    private InstancedBoxRenderer powerUpRenderer;
+    private InstancedBoxRenderer fireballRenderer;
 
     private readonly List<Matrix4x4> editModeMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeSpikeMatrices = new List<Matrix4x4>();
@@ -67,6 +72,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         boxRenderer = new InstancedBoxRenderer(mesh, material);
         spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), activeSpikeMaterial);
+        powerUpRenderer = new InstancedBoxRenderer(mesh, powerUpMaterial != null ? powerUpMaterial : material);
+        fireballRenderer = new InstancedBoxRenderer(mesh, fireballMaterial != null ? fireballMaterial : material);
 
         world = new BoxWorld(width, height, depth);
 
@@ -84,6 +91,14 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 if (shape.isSpike)
                 {
                     world.CreateSpike(position, shape.scale, shape.rotation);
+                }
+                else if (shape.powerUpType != PowerUpType.None)
+                {
+                    world.CreatePowerUp(position, shape.scale, shape.powerUpType);
+                }
+                else if (shape.isEnemy)
+                {
+                    world.CreateEnemy(position, shape.scale);
                 }
                 else
                 {
@@ -103,15 +118,20 @@ public class EnhancedMeshGenerator : MonoBehaviour
             Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
             boxRenderer = new InstancedBoxRenderer(mesh, material);
             spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), spikeMaterial != null ? spikeMaterial : material);
+            powerUpRenderer = new InstancedBoxRenderer(mesh, powerUpMaterial != null ? powerUpMaterial : material);
+            fireballRenderer = new InstancedBoxRenderer(mesh, fireballMaterial != null ? fireballMaterial : material);
         }
 
         if (Application.isPlaying)
         {
             if (player != null && world != null)
             {
+                world.UpdateFireballs(Time.deltaTime);
                 player.Tick(Time.deltaTime);
                 boxRenderer.Render(world.Matrices);
                 spikeRenderer.Render(world.SpikeMatrices);
+                powerUpRenderer.Render(world.PowerUpMatrices);
+                fireballRenderer.Render(world.FireballMatrices);
             }
         }
         else

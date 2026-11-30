@@ -12,13 +12,17 @@ public class AABBBounds
     public int ID { get; private set; }
     public bool IsPlayer { get; private set; }
     public bool IsHazard { get; set; }
+    public bool IsEnemy { get; set; }
+    public PowerUpType PowerUp { get; set; }
     public Matrix4x4 Matrix { get; set; }
 
-    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false)
+    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None)
     {
         ID = id;
         IsPlayer = isPlayer;
         IsHazard = isHazard;
+        IsEnemy = isEnemy;
+        PowerUp = powerUp;
         UpdateBounds(center, size);
     }
 
@@ -63,11 +67,28 @@ public class CollisionManager : MonoBehaviour
     private readonly Dictionary<int, AABBBounds> _colliders = new Dictionary<int, AABBBounds>();
     private int nextID = 0;
 
-    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false)
+    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None)
     {
         int id = nextID++;
-        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard);
+        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard, isEnemy, powerUp);
         return id;
+    }
+
+    public bool isEnemy(int id)
+    {
+        return _colliders.TryGetValue(id, out AABBBounds bounds) && bounds.IsEnemy;
+    }
+
+    public PowerUpType GetPowerUpType(int id)
+    {
+        if(!_colliders.TryGetValue(id, out AABBBounds bounds))
+        {
+            return PowerUpType.None;
+        }
+        else
+        {
+            return bounds.PowerUp;
+        }
     }
 
     public bool isHazard(int id)
