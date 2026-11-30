@@ -203,6 +203,12 @@ public class PlayerController
                     continue; // skip to the next collider since this one is a power-up
                 }
 
+                if (CollisionManager.Instance.IsInstaKill(id))
+                {
+                    TakeDamage(9999);
+                    return true; // blocked by an insta-kill hazard
+                }
+
                 if (CollisionManager.Instance.isHazard(hitId[i]))
                 {
                     if (starInvincibilityTimer > 0) // only take damage if not invincible

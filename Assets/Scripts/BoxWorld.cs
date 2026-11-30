@@ -6,6 +6,7 @@ using UnityEngine;
 public class BoxWorld
 {
     public List<Matrix4x4> Matrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> GroundMatrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> SpikeMatrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> FireballPowerupMatrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> ExtraLifePowerupMatrices { get; } = new List<Matrix4x4>();
@@ -46,7 +47,10 @@ public class BoxWorld
     public void CreateGround(Vector3 position, float groundWidth, float groundDepth)
     {
         Vector3 scale = new Vector3(groundWidth, 1f, groundDepth);
-        AddBox(position, Quaternion.identity, scale, scale, isPlayer: false);
+        int groundId = CollisionManager.Instance.RegisterCollider(position, scale, isPlayer: false, isHazard: false, isInstaKill: true);
+        Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
+        GroundMatrices.Add(matrix);
+        CollisionManager.Instance.UpdateMatrix(groundId, matrix);
     }
 
     public void CreateBox(Vector3 position, Vector3 scale)

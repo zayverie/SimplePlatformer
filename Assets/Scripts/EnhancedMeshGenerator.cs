@@ -11,6 +11,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     
     [Header("Rendering")]
     public Material material;
+    public Material groundMaterial;
     public Material enemyMaterial;
     public Material spikeMaterial;
     public Material powerUpMaterial;
@@ -53,6 +54,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private Camera renderingCamera;
     private PlayerController player;
     private InstancedBoxRenderer boxRenderer;
+    private InstancedBoxRenderer groundRenderer;
     private InstancedBoxRenderer spikeRenderer;
     private InstancedBoxRenderer enemyRenderer;
     private InstancedBoxRenderer fireballRenderer;
@@ -202,6 +204,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
                     }
                 }
                 boxRenderer.Render(world.Matrices, renderingCamera);
+                groundRenderer.Render(world.GroundMatrices, renderingCamera);
                 spikeRenderer.Render(world.SpikeMatrices, renderingCamera);
                 enemyRenderer.Render(world.EnemyMatrices, renderingCamera);
                 fireballRenderer.Render(world.FireballMatrices, renderingCamera);
@@ -226,11 +229,12 @@ public class EnhancedMeshGenerator : MonoBehaviour
         editModeInvincibilityPowerUpMatrices.Clear();
         editModeEnemyMatrices.Clear();
 
-        editModeMatrices.Add(Matrix4x4.TRS(     
+        groundRenderer.Render(new List<Matrix4x4>{
+            (Matrix4x4.TRS(     
             new Vector3(0, groundY, constantZPosition),  
             Quaternion.identity,    
-            new Vector3(groundWidth, 1f, groundDepth)));
-
+            new Vector3(groundWidth, 1f, groundDepth)))
+        });
         if (levelShapes != null)
         {
             foreach(LevelShapes shape in levelShapes)
@@ -274,8 +278,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     {
         Mesh cubeMesh = CubeMeshBuilder.Build(width, height, depth);
         Mesh diamondMesh = PowerUpMeshBuilder.BuildDiamond(width, height, depth);
+        Material activeSpikeMaterial = spikeMaterial != null ? spikeMaterial : material;
 
         boxRenderer = new InstancedBoxRenderer(cubeMesh, material);
+        groundRenderer = new InstancedBoxRenderer(cubeMesh, activeSpikeMaterial);
         spikeRenderer = new InstancedBoxRenderer(SpikeMeshBuilder.Build(width, height, depth), spikeMaterial != null ? spikeMaterial : material);
         enemyRenderer = new InstancedBoxRenderer(
             cubeMesh,
