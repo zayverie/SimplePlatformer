@@ -9,6 +9,10 @@ public class PlayerController
     private readonly float speed;
     private readonly float gravity;
 
+    private float jumpVelocity = 12f; // jump velocity
+    private float goingUpGravityMultiplier = 2.5f; // gravity multiplier when going up
+    private float goingDownGravityMultiplier = 0.5f; // gravity multiplier when going down (slower fall)
+
     private Vector3 position;
     private Vector3 velocity;
     private bool isGrounded;
@@ -24,6 +28,7 @@ public class PlayerController
 
     public void Tick(float deltaTime)
     {
+        Jump();
         ApplyGravity(deltaTime);
         MoveHorizontal(deltaTime);
         MoveVertical(deltaTime);
@@ -40,7 +45,25 @@ public class PlayerController
         }
         else
         {
-            velocity.y -= gravity * deltaTime;
+            float gravityMultiplier;
+            if (velocity.y > 0)
+            {
+                gravityMultiplier = goingUpGravityMultiplier;
+            }
+            else
+            {
+                gravityMultiplier = goingDownGravityMultiplier;
+            }
+            velocity.y -= gravity * gravityMultiplier * deltaTime; 
+        }
+    }
+
+    private void Jump()
+    {
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        {
+            velocity.y = jumpVelocity;
+            isGrounded = false;
         }
     }
 
@@ -50,8 +73,19 @@ public class PlayerController
         if (Input.GetKey(KeyCode.A)) input -= 1;
         if (Input.GetKey(KeyCode.D)) input += 1;
 
+        float currentSpeed;
+
+        if (isGrounded)
+        {
+            currentSpeed = speed;
+        }
+        else
+        {
+            currentSpeed = speed * goingDownGravityMultiplier; // slower horizontal movement while falling
+        }
+
         Vector3 target = position;
-        target.x += input * speed * deltaTime;
+        target.x += input * currentSpeed * deltaTime;
 
         if (!IsBlocked(target))
         {
@@ -60,7 +94,7 @@ public class PlayerController
     }
 
     private void MoveVertical(float deltaTime)
-    {
+    {   
         Vector3 target = position;
         target.y += velocity.y * deltaTime;
 
