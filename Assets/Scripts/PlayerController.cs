@@ -32,6 +32,7 @@ public class PlayerController
     public int Health => health;
     public bool IsHurt { get; private set; }
     public bool HasFireballPowerup => hasFireballPowerup;
+    public bool HasWon { get; private set; }
     public float InvincibilityTimeRemaining => Mathf.Max(0f, invincibilityTimer);
     public float ShieldProtectionTimeRemaining => fireballShieldTimer;
 
@@ -193,6 +194,12 @@ public class PlayerController
                 if (CollisionManager.Instance.IsInstaKill(id))
                 {
                     TakeDamage(health, ignoreProtection: true);
+                    return true;
+                }
+
+                if (CollisionManager.Instance.IsGoal(id))
+                {
+                    HasWon = true;
                     return true;
                 }
             }

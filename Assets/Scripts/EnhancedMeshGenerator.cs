@@ -16,6 +16,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public Material spikeMaterial;
     public Material powerUpMaterial;
     public Material fireballMaterial;
+    public Material goalMaterial;
 
     public int instanceCount = 100;
     public float width = 1f;
@@ -72,6 +73,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private InstancedBoxRenderer invincibilityPowerUpRenderer;
     private InstancedBoxRenderer playerRenderer;
     private InstancedBoxRenderer spinningStickRenderer;
+    private InstancedBoxRenderer goalRenderer;
     private Material playerMaterial;
     private PlayerVisualFeedback playerFeedback;
 
@@ -84,6 +86,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private readonly List<Matrix4x4> editModeExtraLifePowerUpMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeInvincibilityPowerUpMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeSpinningStickMatrices = new List<Matrix4x4>();
+    private readonly List<Matrix4x4> editModeGoalMatrices = new List<Matrix4x4>();
 
     [Header("Power-Up Visuals")]
     public Material fireballPowerupMaterial;
@@ -178,7 +181,11 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 }
                 else if (shape.isSpinningStick)
                 {
-                    world.CreateSpinningStick(position, shape.scale);
+                    world.CreateSpinningStick(position, shape.scale, shape.spinClockwise);
+                }
+                else if (shape.isGoal)
+                {
+                    world.CreateGoal(position, shape.scale);
                 }
                 else
                 {
@@ -199,7 +206,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
     void Update()
     {
-        if (boxRenderer == null)
+        if (boxRenderer == null || goalRenderer == null)
         {
             if(material == null) return;
             InitializeRenderers();
@@ -219,7 +226,11 @@ public class EnhancedMeshGenerator : MonoBehaviour
                     world.UpdateFireballs(Time.deltaTime);
                     player.Tick(Time.deltaTime);
 
-                    if (player.Health <= 0)
+                    if (player.HasWon)
+                    {
+                        gameManager.WinGame();
+                    }
+                    else if (player.Health <= 0)
                     {
                         gameManager.LoseGame();
                     }
@@ -245,6 +256,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 fireballPowerUpRenderer.Render(world.FireballPowerupMatrices, renderingCamera);
                 extraLifePowerUpRenderer.Render(world.ExtraLifePowerupMatrices, renderingCamera);
                 invincibilityPowerUpRenderer.Render(world.InvincibilityPowerupMatrices, renderingCamera);
+                goalRenderer.Render(world.GoalMatrices, renderingCamera);
             }
         }
         else
@@ -267,6 +279,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private void RenderEditModePreview()
     {
         editModeMatrices.Clear();
+        editModeGoalMatrices.Clear();
         editModeSpikeMatrices.Clear();
         editModeFireballPowerUpMatrices.Clear();
         editModeExtraLifePowerUpMatrices.Clear();
@@ -309,6 +322,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 {
                     editModeSpinningStickMatrices.Add(Matrix4x4.TRS(position, Quaternion.Euler(shape.rotation), shape.scale));
                 }
+                else if (shape.isGoal)
+                {
+                    editModeGoalMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+                }
                 else
                 {
                     editModeMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
@@ -322,6 +339,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         invincibilityPowerUpRenderer.Render(editModeInvincibilityPowerUpMatrices);
         enemyRenderer.Render(editModeEnemyMatrices);
         spinningStickRenderer.Render(editModeSpinningStickMatrices);
+        goalRenderer.Render(editModeGoalMatrices);
     }
 
     private void InitializeRenderers()
@@ -338,6 +356,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
             enemyMaterial != null ? enemyMaterial : (spikeMaterial != null ? spikeMaterial : material));
         fireballRenderer = new InstancedBoxRenderer(cubeMesh, fireballMaterial != null ? fireballMaterial : material);
         spinningStickRenderer = new InstancedBoxRenderer(SpinningStickMeshBuilder.Build(width, height, depth), activeSpikeMaterial);
+        goalRenderer = new InstancedBoxRenderer(cubeMesh, goalMaterial != null ? goalMaterial : material);
 
         fireballPowerUpRenderer = new InstancedBoxRenderer( 
             diamondMesh, fireballPowerupMaterial != null    

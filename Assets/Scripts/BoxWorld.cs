@@ -12,6 +12,7 @@ public class BoxWorld
     public List<Matrix4x4> ExtraLifePowerupMatrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> InvincibilityPowerupMatrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> SpinningStickMatrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> GoalMatrices { get; } = new List<Matrix4x4>();
 
     public List<Matrix4x4> FireballMatrices { get; } = new List<Matrix4x4>();
     private List<Vector4> fireballIds = new List<Vector4>(); 
@@ -101,7 +102,7 @@ public class BoxWorld
         }
     }
 
-    public void CreateSpinningStick(Vector3 position, Vector3 scale, float direction = 1f)
+    public void CreateSpinningStick(Vector3 position, Vector3 scale, bool clockwise = false)
     {
         Vector3 size = ScaledSize(scale);
         Vector3 stickSize = new Vector3(size.x, size.y * 0.2f, size.z);
@@ -110,6 +111,7 @@ public class BoxWorld
             position, stickSize, isPlayer: false, isHazard: true, isInstaKill: true);
 
         spinningStickData.Add(new Vector4(position.x, position.y, position.z, 0f));
+        spinningStickDirections.Add(clockwise ? -1f : 1f);
         spinningStickIds.Add(stickId);
 
         Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
@@ -125,6 +127,14 @@ public class BoxWorld
         EnemyMatrices.Add(matrix);
         enemyIds.Add(enemyId);
         CollisionManager.Instance.UpdateMatrix(enemyId, matrix);
+    }
+
+    public void CreateGoal(Vector3 position, Vector3 scale)
+    {
+        int goalId = CollisionManager.Instance.RegisterCollider(position, ScaledSize(scale), isPlayer: false, isHazard: false, isGoal: true);
+        Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
+        GoalMatrices.Add(matrix);
+        CollisionManager.Instance.UpdateMatrix(goalId, matrix);
     }
 
     public void RemoveObject(int id)
@@ -181,7 +191,7 @@ public class BoxWorld
         {
             Vector4 data = spinningStickData[i];
             int stickId = spinningStickIds[i];
-            data.w = (data.w + spinSpeed * deltaTime) % 360f;
+            data.w = (data.w + spinSpeed * spinningStickDirections[i] * deltaTime) % 360f;
             spinningStickData[i] = data;
 
             Vector3 position = new Vector3(data.x, data.y, data.z);
