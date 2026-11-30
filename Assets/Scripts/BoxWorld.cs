@@ -32,21 +32,26 @@ public class BoxWorld
         AddBox(position, Quaternion.identity, scale, scale, isPlayer: false);
     }
 
-    public void SpawnRandomBoxes(int count, Vector2 xRange, Vector2 yRange, float z)
+    public void CreateBox(Vector3 position, Vector3 scale)
     {
-        for (int i = 0; i < count; i++)
-        {
-            AddRandomBox(xRange, yRange, z);
-        }
+        AddBox(position, Quaternion.identity, scale, ScaledSize(scale), isPlayer: false);
     }
 
-    public void AddRandomBox(Vector2 xRange, Vector2 yRange, float z)
-    {
-        Vector3 position = new Vector3(Random.Range(xRange.x, xRange.y), Random.Range(yRange.x, yRange.y), z);
-        Quaternion rotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
-        Vector3 scale = new Vector3(Random.Range(0.5f, 3f), Random.Range(0.5f, 3f), Random.Range(0.5f, 3f));
-        AddBox(position, rotation, scale, ScaledSize(scale), isPlayer: false);
-    }
+    // public void SpawnRandomBoxes(int count, Vector2 xRange, Vector2 yRange, float z)
+    // {
+    //     for (int i = 0; i < count; i++)
+    //     {
+    //         AddRandomBox(xRange, yRange, z);
+    //     }
+    // }
+
+    // public void AddRandomBox(Vector2 xRange, Vector2 yRange, float z)
+    // {
+    //     Vector3 position = new Vector3(Random.Range(xRange.x, xRange.y), Random.Range(yRange.x, yRange.y), z);
+    //     Quaternion rotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
+    //     Vector3 scale = new Vector3(Random.Range(0.5f, 3f), Random.Range(0.5f, 3f), Random.Range(0.5f, 3f));
+    //     AddBox(position, rotation, scale, ScaledSize(scale), isPlayer: false);
+    // }
 
     // Called every frame by PlayerController to write the player's new position back.
     public void MovePlayer(Vector3 position)

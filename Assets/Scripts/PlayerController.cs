@@ -28,6 +28,7 @@ public class PlayerController
 
     public void Tick(float deltaTime)
     {
+        CheckGrounded();
         Jump();
         ApplyGravity(deltaTime);
         MoveHorizontal(deltaTime);
@@ -35,6 +36,18 @@ public class PlayerController
 
         world.MovePlayer(position);
         cameraFollow?.SetPlayerPosition(position);
+    }
+
+    private void CheckGrounded()
+    {
+        if (velocity.y > 0)
+        {
+            isGrounded = false;
+            return;
+        }
+
+        Vector3 groundCheckPosition = position + Vector3.down * 0.05f; // small offset downwards
+        isGrounded = IsBlocked(groundCheckPosition);
     }
 
     private void ApplyGravity(float deltaTime)
@@ -100,13 +113,11 @@ public class PlayerController
 
         if (IsBlocked(target))
         {
-            if (velocity.y < 0) isGrounded = true; // hit something while falling
             velocity.y = 0;
         }
         else
         {
             position.y = target.y;
-            isGrounded = false;
         }
     }
 

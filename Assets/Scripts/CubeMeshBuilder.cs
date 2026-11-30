@@ -36,6 +36,12 @@ public static class CubeMeshBuilder
             uvs[i] = new Vector2(vertices[i].x / width, vertices[i].z / depth);
         }
 
+        Vector3 halfSize = new Vector3(width, height, depth) * 0.5f;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            vertices[i] -= halfSize;
+        }
+
         mesh.vertices = vertices;
         mesh.triangles = triangles;
         mesh.uv = uvs;

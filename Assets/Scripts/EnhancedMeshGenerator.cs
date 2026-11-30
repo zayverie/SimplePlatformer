@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // Only job: read Inspector settings, build the pieces (mesh, world, player, renderer),
 // and drive them from Start()/Update(). See GameplaySystems_README.md for how they fit together.
+[ExecuteInEditMode]
 public class EnhancedMeshGenerator : MonoBehaviour
 {
     [Header("Rendering")]
@@ -12,6 +14,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public float depth = 1f;
 
     [Header("Player")]
+    public Vector3 playerStartPosition = new Vector3(-90, 10, 0);
     public float movementSpeed = 5f;
     public float gravity = 9.8f;
 
@@ -31,12 +34,21 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public float groundWidth = 200f;
     public float groundDepth = 200f;
 
+    [Header("Level Design")]
+    public LevelShapes[] levelShapes;
+
     private BoxWorld world;
     private PlayerController player;
     private InstancedBoxRenderer boxRenderer;
 
+    private readonly List<Matrix4x4> editModeMatrices = new List<Matrix4x4>();
+
     void Start()
     {
+        if (material == null) return;
+
+        if (!Application.isPlaying) return; // don't run the rest of Start() in edit mode
+
         SetupCamera();
 
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
@@ -44,20 +56,63 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         world = new BoxWorld(width, height, depth);
 
-        Vector3 playerStart = new Vector3(0, 10, constantZPosition);
+        Vector3 playerStart = new Vector3(playerStartPosition.x, playerStartPosition.y, constantZPosition);
         world.CreatePlayer(playerStart);
         world.CreateGround(new Vector3(0, groundY, constantZPosition), groundWidth, groundDepth);
-        world.SpawnRandomBoxes(instanceCount - 2, new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
+        // world.SpawnRandomBoxes(instanceCount - 2, new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
 
+        if (levelShapes != null)
+        {
+            foreach(LevelShapes shape in levelShapes)
+            {
+                Vector3 position = new Vector3(shape.position.x, shape.position.y, constantZPosition);
+                world.CreateBox(position, shape.scale);
+            }
+        }
         player = new PlayerController(world, cameraFollow, playerStart, movementSpeed, gravity);
     }
 
+
     void Update()
     {
-        player.Tick(Time.deltaTime);
-        boxRenderer.Render(world.Matrices);
+        if (boxRenderer == null)
+        {
+            if(material == null) return;
+            Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
+            boxRenderer = new InstancedBoxRenderer(mesh, material);
+        }
+
+        if (Application.isPlaying)
+        {
+            player.Tick(Time.deltaTime);
+            boxRenderer.Render(world.Matrices);
+        }
+        else
+        {
+            RenderEditModePreview();
+        }
+        
     }
 
+    private void RenderEditModePreview()
+    {
+        editModeMatrices.Clear();
+
+        editModeMatrices.Add(Matrix4x4.TRS(     
+            new Vector3(0, groundY, constantZPosition),  
+            Quaternion.identity,    
+            new Vector3(groundWidth, 1f, groundDepth)));
+
+        if (levelShapes != null)
+        {
+            foreach(LevelShapes shape in levelShapes)
+            {
+                Vector3 position = new Vector3(shape.position.x, shape.position.y, constantZPosition);
+                editModeMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, shape.scale));
+            }
+        }
+        boxRenderer.Render(editModeMatrices);
+    }
     private void SetupCamera()
     {
         if (cameraFollow != null) return;
@@ -85,8 +140,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
     }
 
     // Hook this up to a button to test spawning more boxes at runtime.
-    public void AddRandomBox()
-    {
-        world.AddRandomBox(new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
-    }
+    // public void AddRandomBox()
+    // {
+    //     world.AddRandomBox(new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
+    // }
 }
