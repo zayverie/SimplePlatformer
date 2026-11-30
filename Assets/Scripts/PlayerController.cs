@@ -34,6 +34,7 @@ public class PlayerController
     public int Health => health;
     public bool IsHurt { get; private set; }
     public bool HasFireballPowerup => hasFireballPowerup;
+    public bool HasWon { get; private set; }
     public float InvincibilityTimeRemaining => Mathf.Max(0f, invincibilityTimer);
     public float ShieldProtectionTimeRemaining => fireballShieldTimer;
 
@@ -82,6 +83,8 @@ public class PlayerController
             ApplyGravity(deltaTime);
             MoveHorizontal(deltaTime);
             MoveVertical(deltaTime);
+            if (!IsHurt && health > 0)
+                IsBlocked(position);
         }
 
         world.MovePlayer(position);
@@ -195,6 +198,12 @@ public class PlayerController
                 if (CollisionManager.Instance.IsInstaKill(id))
                 {
                     TakeDamage(1, ignoreProtection: true);
+                    return true;
+                }
+
+                if (CollisionManager.Instance.IsGoal(id))
+                {
+                    HasWon = true;
                     return true;
                 }
             }

@@ -14,10 +14,11 @@ public class AABBBounds
     public bool IsHazard { get; set; }
     public bool IsEnemy { get; set; }
     public bool IsInstaKill { get; set; }
+    public bool IsGoal { get; set; }
     public PowerUpType PowerUp { get; set; }
     public Matrix4x4 Matrix { get; set; }
 
-    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false)
+    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false, bool isGoal = false)
     {
         ID = id;
         IsPlayer = isPlayer;
@@ -25,6 +26,7 @@ public class AABBBounds
         IsEnemy = isEnemy;
         PowerUp = powerUp;
         IsInstaKill = isInstaKill;
+        IsGoal = isGoal;
         UpdateBounds(center, size);
     }
 
@@ -69,11 +71,16 @@ public class CollisionManager : MonoBehaviour
     private readonly Dictionary<int, AABBBounds> _colliders = new Dictionary<int, AABBBounds>();
     private int nextID = 0;
 
-    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false)
+    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isHazard = false, bool isEnemy = false, PowerUpType powerUp = PowerUpType.None, bool isInstaKill = false, bool isGoal = false)
     {
         int id = nextID++;
-        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard, isEnemy, powerUp, isInstaKill);
+        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isHazard, isEnemy, powerUp, isInstaKill, isGoal);
         return id;
+    }
+
+    public bool IsGoal(int id)
+    {
+        return _colliders.TryGetValue(id, out AABBBounds bounds) && bounds.IsGoal;
     }
 
     public bool IsInstaKill(int id)
@@ -128,19 +135,24 @@ public class CollisionManager : MonoBehaviour
         }
     }
 
-    // Checks box "id" against every other box as if it were at newCenter.
     public bool CheckCollision(int id, Vector3 newCenter, out List<int> collidingIds)
     {
         collidingIds = new List<int>();
         if (!_colliders.TryGetValue(id, out AABBBounds current))
             return false;
 
-        AABBBounds temp = new AABBBounds(newCenter, current.Size, -1);
-
         foreach (var kvp in _colliders)
         {
             if (kvp.Key == id) continue;
 
+            Vector3 testCenter = newCenter;
+            Quaternion rot = kvp.Value.Matrix.rotation;
+            if (rot != Quaternion.identity && rot.eulerAngles != Vector3.zero)
+            {
+                testCenter = kvp.Value.Center + Quaternion.Inverse(rot) * (newCenter - kvp.Value.Center);
+            }
+
+            AABBBounds temp = new AABBBounds(testCenter, current.Size, -1);
             if (temp.Intersects(kvp.Value))
             {
                 collidingIds.Add(kvp.Key);

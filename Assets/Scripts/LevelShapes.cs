@@ -22,4 +22,7 @@ public class LevelShapes
     [Min(0)]
     [Tooltip("Points awarded once when this enemy is defeated by any player attack.")]
     public int enemyScoreReward = 100;
+    public bool isSpinningStick = false;
+    public bool isGoal;
+    public bool spinClockwise;
 }

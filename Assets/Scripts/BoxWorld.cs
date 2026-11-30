@@ -12,6 +12,8 @@ public class BoxWorld
     public List<Matrix4x4> FireballPowerupMatrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> ExtraLifePowerupMatrices { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> InvincibilityPowerupMatrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> SpinningStickMatrices { get; } = new List<Matrix4x4>();
+    public List<Matrix4x4> GoalMatrices { get; } = new List<Matrix4x4>();
 
     public List<Matrix4x4> FireballMatrices { get; } = new List<Matrix4x4>();
     private List<Vector4> fireballIds = new List<Vector4>(); 
@@ -51,6 +53,10 @@ public class BoxWorld
     private readonly List<int> extraLifePowerupIds = new List<int>(); 
     private readonly List<int> invincibilityPowerupIds = new List<int>(); 
     private readonly List<int> enemyIds = new List<int>(); 
+
+    private readonly List<Vector4> spinningStickData = new List<Vector4>();
+    private readonly List<float> spinningStickDirections = new List<float>();
+    private readonly List<int> spinningStickIds = new List<int>();
 
     public BoxWorld(float width, float height, float depth)
     {
@@ -116,6 +122,23 @@ public class BoxWorld
         }
     }
 
+    public void CreateSpinningStick(Vector3 position, Vector3 scale, bool clockwise = false)
+    {
+        Vector3 size = ScaledSize(scale);
+        Vector3 stickSize = new Vector3(size.x, size.y * 0.2f, size.z);
+
+        int stickId = CollisionManager.Instance.RegisterCollider(
+            position, stickSize, isPlayer: false, isHazard: true, isInstaKill: true);
+
+        spinningStickData.Add(new Vector4(position.x, position.y, position.z, 0f));
+        spinningStickDirections.Add(clockwise ? -1f : 1f);
+        spinningStickIds.Add(stickId);
+
+        Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
+        SpinningStickMatrices.Add(matrix);
+        CollisionManager.Instance.UpdateMatrix(stickId, matrix);
+    }   
+
     public void CreateEnemy(Vector3 position, Vector3 scale)
     {
         CreateEnemy(position, scale, 100);
@@ -160,6 +183,14 @@ public class BoxWorld
         popupPosition.y += ScaledSize(originalMatrix.lossyScale).y * 0.5f;
         EnemyDefeatedAtPosition?.Invoke(enemyRewards[id], popupPosition);
         return true;
+    }
+
+    public void CreateGoal(Vector3 position, Vector3 scale)
+    {
+        int goalId = CollisionManager.Instance.RegisterCollider(position, ScaledSize(scale), isPlayer: false, isHazard: false, isGoal: true);
+        Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
+        GoalMatrices.Add(matrix);
+        CollisionManager.Instance.UpdateMatrix(goalId, matrix);
     }
 
     public void RemoveObject(int id)
@@ -212,6 +243,23 @@ public class BoxWorld
         FireballMatrices.Add(Matrix4x4.TRS(position, Quaternion.identity, Vector3.one * 0.4f)); 
     }
 
+    public void UpdateSpinningSticks(float deltaTime, float spinSpeed = 180f)
+    {
+        for (int i = 0; i < spinningStickData.Count; i++)
+        {
+            Vector4 data = spinningStickData[i];
+            int stickId = spinningStickIds[i];
+            data.w = (data.w + spinSpeed * spinningStickDirections[i] * deltaTime) % 360f;
+            spinningStickData[i] = data;
+
+            Vector3 position = new Vector3(data.x, data.y, data.z);
+            Vector3 scale = SpinningStickMatrices[i].lossyScale;
+            Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.Euler(0f, 0f, data.w), scale);
+            SpinningStickMatrices[i] = matrix;
+
+            CollisionManager.Instance.UpdateMatrix(stickId, matrix);
+        }
+    }
     public void UpdateEnemies(float deltaTime, float speed = 5f)
     {
         DefeatedEnemyMatrices.Clear();
