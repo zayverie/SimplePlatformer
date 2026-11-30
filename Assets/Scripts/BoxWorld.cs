@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,7 +17,26 @@ public class BoxWorld
     private List<Vector4> fireballIds = new List<Vector4>(); 
 
     public List<Matrix4x4> EnemyMatrices { get; } = new List<Matrix4x4>();
-    private readonly List<Vector4> enemyData = new List<Vector4>(); 
+    public List<Matrix4x4> DefeatedEnemyMatrices { get; } = new List<Matrix4x4>();
+    private readonly List<Vector4> enemyData = new List<Vector4>();
+    private readonly Dictionary<int, int> enemyRewards = new Dictionary<int, int>();
+    private readonly Dictionary<int, EnemyDeath> defeatedEnemies = new Dictionary<int, EnemyDeath>();
+
+    public event Action<int> EnemyDefeated;
+    public event Action<int, Vector3> EnemyDefeatedAtPosition;
+
+    private sealed class EnemyDeath
+    {
+        public readonly Matrix4x4 OriginalMatrix;
+        public readonly bool Stomped;
+        public float Elapsed;
+
+        public EnemyDeath(Matrix4x4 originalMatrix, bool stomped)
+        {
+            OriginalMatrix = originalMatrix;
+            Stomped = stomped;
+        }
+    }
 
     public int PlayerId { get; private set; } = -1;
     public int PlayerMatrixIndex => playerMatrixIndex;
@@ -98,12 +118,48 @@ public class BoxWorld
 
     public void CreateEnemy(Vector3 position, Vector3 scale)
     {
+        CreateEnemy(position, scale, 100);
+    }
+
+    public void CreateEnemy(Vector3 position, Vector3 scale, int scoreReward)
+    {
         int enemyId = CollisionManager.Instance.RegisterCollider(position, ScaledSize(scale), isPlayer: false, isHazard: true, isEnemy: true);
         enemyData.Add(new Vector4(position.x, position.y, position.z, 1f)); 
         Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, scale);
         EnemyMatrices.Add(matrix);
         enemyIds.Add(enemyId);
+        enemyRewards.Add(enemyId, Mathf.Max(0, scoreReward));
         CollisionManager.Instance.UpdateMatrix(enemyId, matrix);
+    }
+
+    /// <summary>
+    /// Removes collision immediately, then keeps the visual for its death animation.
+    /// Returns false if the enemy is absent or already defeated, preventing duplicate rewards.
+    /// </summary>
+    public bool DefeatEnemy(int id)
+    {
+        return DefeatEnemy(id, stomped: true);
+    }
+
+    public bool DefeatEnemy(int id, bool stomped)
+    {
+        int index = enemyIds.IndexOf(id);
+        if (index < 0 || defeatedEnemies.ContainsKey(id)) return false;
+
+        Matrix4x4 originalMatrix = EnemyMatrices[index];
+        defeatedEnemies.Add(id, new EnemyDeath(originalMatrix, stomped));
+        if (!stomped)
+        {
+            // Move only the death visual into the red batch; active enemies retain their material.
+            EnemyMatrices[index] = originalMatrix * Matrix4x4.Scale(Vector3.zero);
+            DefeatedEnemyMatrices.Add(originalMatrix);
+        }
+        CollisionManager.Instance.RemoveCollider(id);
+        EnemyDefeated?.Invoke(enemyRewards[id]);
+        Vector3 popupPosition = originalMatrix.GetColumn(3);
+        popupPosition.y += ScaledSize(originalMatrix.lossyScale).y * 0.5f;
+        EnemyDefeatedAtPosition?.Invoke(enemyRewards[id], popupPosition);
+        return true;
     }
 
     public void RemoveObject(int id)
@@ -128,6 +184,8 @@ public class BoxWorld
         if (enemyIndex >= 0)
         {
             enemyData.RemoveAt(enemyIndex);
+            enemyRewards.Remove(id);
+            defeatedEnemies.Remove(id);
             RemoveFromList(id, enemyIds, EnemyMatrices);
             return;
         }
@@ -156,10 +214,23 @@ public class BoxWorld
 
     public void UpdateEnemies(float deltaTime, float speed = 5f)
     {
+        DefeatedEnemyMatrices.Clear();
+
         for (int i = 0; i < enemyData.Count; i++)
         {
             Vector4 data = enemyData[i];
             int enemyId = enemyIds[i];
+
+            if (defeatedEnemies.TryGetValue(enemyId, out EnemyDeath death))
+            {
+                if (AnimateEnemyDeath(i, death, deltaTime))
+                {
+                    RemoveObject(enemyId);
+                    i--;
+                }
+                continue;
+            }
+
             Vector3 scale = EnemyMatrices[i].lossyScale;
             Vector3 size = ScaledSize(scale);
             float enemyBottom = data.y - size.y * 0.5f;
@@ -223,6 +294,52 @@ public class BoxWorld
         }
     }
 
+    private bool AnimateEnemyDeath(int index, EnemyDeath death, float deltaTime)
+    {
+        const float squashDuration = 0.12f;
+        const float recoilDuration = 0.08f;
+        const float disappearDuration = 0.18f;
+
+        death.Elapsed += deltaTime;
+
+        if (!death.Stomped)
+        {
+            const float bounceDuration = 0.45f;
+            float progress = Interpolate.GetLerpTime(death.Elapsed, bounceDuration);
+            Vector3 shrinkingScale = Vector3.Lerp(Vector3.one, Vector3.zero, Ease.InCubic(progress));
+            Matrix4x4 matrix = death.OriginalMatrix * Matrix4x4.Scale(shrinkingScale);
+            matrix.m13 += Mathf.Sin(progress * Mathf.PI) * 0.6f;
+            DefeatedEnemyMatrices.Add(matrix);
+            return progress >= 1f;
+        }
+
+        Vector3 squashScale = new Vector3(1.4f, 0.15f, 1.15f);
+        Vector3 recoilScale = new Vector3(1.15f, 0.28f, 1.05f);
+        Vector3 scale;
+
+        if (death.Elapsed < squashDuration)
+        {
+            float progress = Interpolate.GetLerpTime(death.Elapsed, squashDuration);
+            scale = Vector3.Lerp(Vector3.one, squashScale, Ease.OutCubic(progress));
+        }
+        else if (death.Elapsed < squashDuration + recoilDuration)
+        {
+            float progress = Interpolate.GetLerpTime(
+                death.Elapsed - squashDuration, recoilDuration);
+            scale = Vector3.Lerp(squashScale, recoilScale, Ease.InOutQuadratic(progress));
+        }
+        else
+        {
+            float progress = Interpolate.GetLerpTime(
+                death.Elapsed - squashDuration - recoilDuration, disappearDuration);
+            scale = Vector3.Lerp(recoilScale, Vector3.zero, Ease.InCubic(progress));
+        }
+
+        // Post-multiplying local scale preserves the original translation exactly.
+        EnemyMatrices[index] = death.OriginalMatrix * Matrix4x4.Scale(scale);
+        return death.Elapsed >= squashDuration + recoilDuration + disappearDuration;
+    }
+
     public void UpdateFireballs(float deltaTime)
     {
         for (int i = fireballIds.Count - 1; i >= 0; i--)
@@ -244,7 +361,7 @@ public class BoxWorld
     
                     if (CollisionManager.Instance.isEnemy(id))
                     {
-                        RemoveObject(id);
+                        DefeatEnemy(id);
                     }
                     isBlocked = true;
                 }

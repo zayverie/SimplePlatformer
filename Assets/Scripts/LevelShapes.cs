@@ -18,4 +18,8 @@ public class LevelShapes
     public bool isSpike = false; // Optional flag to mark this shape as a spike
     public PowerUpType powerUpType = PowerUpType.None; // Optional power-up type for this shape
     public bool isEnemy = false; // Optional flag to mark this shape as an enemy
+
+    [Min(0)]
+    [Tooltip("Points awarded once when this enemy is defeated by any player attack.")]
+    public int enemyScoreReward = 100;
 }

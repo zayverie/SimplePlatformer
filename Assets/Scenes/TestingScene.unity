@@ -1185,6 +1185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnhancedMeshGenerator
   material: {fileID: 2100000, guid: 6050b35fbb190c047ac4ef2dcd67247c, type: 2}
   enemyMaterial: {fileID: 2100000, guid: 5a9401cc8cae11741a26af1a356c9ca6, type: 2}
+  scorePopupFont: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   spikeMaterial: {fileID: 2100000, guid: 193829935211e4148a0c4e316b3c5ca7, type: 2}
   powerUpMaterial: {fileID: 2100000, guid: e92f4d87e4f273347bf706c420805cb8, type: 2}
   fireballMaterial: {fileID: 2100000, guid: f478a6c02c0142c4a8674e671542b911, type: 2}
@@ -1683,6 +1684,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 42.36, y: 28.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1690,6 +1692,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 83.5, y: 28.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1697,6 +1700,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 17.04, y: 21.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1704,6 +1708,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 51.5, y: 21.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1711,6 +1716,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 95.4, y: 21.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1718,6 +1724,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 7.92, y: 14.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1725,6 +1732,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 42.26, y: 14.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1732,6 +1740,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 82.66, y: 14.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1739,6 +1748,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 93.9, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1746,6 +1756,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 51.8, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1753,6 +1764,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 18.8, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1760,6 +1772,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 3.5, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1767,6 +1780,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 48.26, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1774,6 +1788,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   - name: Enemy
     position: {x: 94.06, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
@@ -1781,6 +1796,7 @@ MonoBehaviour:
     isSpike: 0
     powerUpType: 0
     isEnemy: 1
+    enemyScoreReward: 100
   fireballPowerupMaterial: {fileID: 2100000, guid: f478a6c02c0142c4a8674e671542b911, type: 2}
   extraLifePowerupMaterial: {fileID: 2100000, guid: e92f4d87e4f273347bf706c420805cb8, type: 2}
   invincibilityPowerupMaterial: {fileID: 2100000, guid: 0aa7068d3302bae4e8fb692afd98e8b1, type: 2}

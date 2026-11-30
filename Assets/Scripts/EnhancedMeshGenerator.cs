@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 // Only job: read Inspector settings, build the pieces (mesh, world, player, renderer),
 // and drive them from Start()/Update(). See GameplaySystems_README.md for how they fit together.
@@ -43,6 +44,9 @@ public class EnhancedMeshGenerator : MonoBehaviour
     [SerializeField] private HurtSequence hurtSequence;
     [SerializeField] private GameManager gameManager;
 
+    [Header("Score Feedback")]
+    [SerializeField] private TMP_FontAsset scorePopupFont;
+
     [Header("World Layout")]
     [Tooltip("Player, ground, and random boxes all share this Z so the scene stays on one plane.")]
     public float constantZPosition = 0f;
@@ -66,6 +70,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private InstancedBoxRenderer groundRenderer;
     private InstancedBoxRenderer spikeRenderer;
     private InstancedBoxRenderer enemyRenderer;
+    private InstancedBoxRenderer defeatedEnemyRenderer;
+    private Material defeatedEnemyMaterial;
     private InstancedBoxRenderer fireballRenderer;
     private InstancedBoxRenderer fireballPowerUpRenderer;
     private InstancedBoxRenderer extraLifePowerUpRenderer;
@@ -140,6 +146,13 @@ public class EnhancedMeshGenerator : MonoBehaviour
             return;
         }
 
+        if (ScoreManager.Instance == null)
+        {
+            Debug.LogError("Enemy rewards require an active ScoreManager in the scene.", this);
+            enabled = false;
+            return;
+        }
+
         SetupCamera();
         InitializeRenderers();
 
@@ -147,6 +160,15 @@ public class EnhancedMeshGenerator : MonoBehaviour
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
         playerMaterial = new Material(material);
         playerRenderer = new InstancedBoxRenderer(mesh, playerMaterial);
+
+        Material activeEnemyMaterial = enemyMaterial != null
+            ? enemyMaterial : (spikeMaterial != null ? spikeMaterial : material);
+        defeatedEnemyMaterial = new Material(activeEnemyMaterial);
+        Color defeatedColor = Color.red;
+        defeatedColor.a = activeEnemyMaterial.color.a;
+        defeatedEnemyMaterial.color = defeatedColor;
+        defeatedEnemyRenderer = new InstancedBoxRenderer(mesh, defeatedEnemyMaterial);
+
         Material activeSpikeMaterial = spikeMaterial != null ? spikeMaterial : material;
 
         boxRenderer = new InstancedBoxRenderer(mesh, material);
@@ -154,6 +176,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         fireballRenderer = new InstancedBoxRenderer(mesh, fireballMaterial != null ? fireballMaterial : material);
 
         world = new BoxWorld(width, height, depth);
+        world.EnemyDefeatedAtPosition += AwardEnemyScore;
 
         Vector3 playerStart = new Vector3(playerStartPosition.x, playerStartPosition.y, constantZPosition);
         world.CreatePlayer(playerStart);
@@ -176,7 +199,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 }
                 else if (shape.isEnemy)
                 {
-                    world.CreateEnemy(position, shape.scale);
+                    world.CreateEnemy(position, shape.scale, shape.enemyScoreReward);
                 }
                 else
                 {
@@ -237,6 +260,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
                 groundRenderer.Render(world.GroundMatrices, renderingCamera);
                 spikeRenderer.Render(world.SpikeMatrices, renderingCamera);
                 enemyRenderer.Render(world.EnemyMatrices, renderingCamera);
+                defeatedEnemyRenderer.Render(world.DefeatedEnemyMatrices, renderingCamera);
                 fireballRenderer.Render(world.FireballMatrices, renderingCamera);
                 fireballPowerUpRenderer.Render(world.FireballPowerupMatrices, renderingCamera);
                 extraLifePowerUpRenderer.Render(world.ExtraLifePowerupMatrices, renderingCamera);
@@ -252,11 +276,20 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (world != null)
+        {
+            world.EnemyDefeatedAtPosition -= AwardEnemyScore;
+        }
+
         playerFeedback?.Cleanup();
 
         if (playerMaterial != null)
         {
             Destroy(playerMaterial);
+        }
+        if (defeatedEnemyMaterial != null)
+        {
+            Destroy(defeatedEnemyMaterial);
         }
     }
 
@@ -369,6 +402,13 @@ public class EnhancedMeshGenerator : MonoBehaviour
     // {
     //     world.AddRandomBox(new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
     // }
+
+    private void AwardEnemyScore(int reward, Vector3 position)
+    {
+        ScoreManager.Instance.AddScore(reward);
+        if (reward > 0 && scorePopupFont != null && renderingCamera != null)
+            FloatingScoreText.Show(reward, position, scorePopupFont, renderingCamera, transform);
+    }
 
     private void UpdateHurtBounce(float deltaTime)
     {

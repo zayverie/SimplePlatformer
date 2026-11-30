@@ -20,6 +20,7 @@ public class PlayerController
     private float invulnerabilityAfterHitTimer = 0f; // timer for invulnerability after taking damage
     private float invulnerabilityAfterHitDuration = 1.0f; // duration of invulnerability after taking damage
     private bool isGrounded;
+    private bool stompedThisTick;
 
     public const float FireballShieldDuration = 2f;
     private float fireballShieldTimer;
@@ -49,6 +50,7 @@ public class PlayerController
     public void Tick(float deltaTime)
     {
         if (health <= 0 || IsHurt) return;
+        stompedThisTick = false;
         
         if (invulnerabilityAfterHitTimer > 0)
         {
@@ -168,9 +170,10 @@ public class PlayerController
         Vector3 target = position;
         target.y += velocity.y * deltaTime;
 
-        bool blocked = IsBlocked(target);
+        bool blocked = IsBlocked(target, allowStomp: true);
 
-        if (IsHurt) return;
+        // Keep the upward stomp velocity instead of applying the old downward target.
+        if (IsHurt || stompedThisTick) return;
 
         if (blocked)
         {
@@ -182,7 +185,7 @@ public class PlayerController
         }
     }
 
-    private bool IsBlocked(Vector3 proposedPosition)
+    private bool IsBlocked(Vector3 proposedPosition, bool allowStomp = false)
     {
         if (CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out var hitId))
         {
@@ -191,7 +194,7 @@ public class PlayerController
             {
                 if (CollisionManager.Instance.IsInstaKill(id))
                 {
-                    TakeDamage(health, ignoreProtection: true);
+                    TakeDamage(1, ignoreProtection: true);
                     return true;
                 }
             }
@@ -225,13 +228,31 @@ public class PlayerController
                     continue; // skip to the next collider since this one is a power-up
                 }
 
+                if (invincibilityTimer <= 0f && CollisionManager.Instance.isEnemy(id) &&
+                    (velocity.y <= 0f || stompedThisTick) &&
+                    CollisionManager.Instance.TryGetBounds(world.PlayerId, out var playerBounds) &&
+                    CollisionManager.Instance.TryGetBounds(id, out var enemyBounds) &&
+                    position.y - playerBounds.Extents.y >= enemyBounds.Max.y - 0.01f)
+                {
+                    // Ground probes and horizontal checks defer a top landing to vertical movement.
+                    if (!allowStomp) continue;
+
+                    if (world.DefeatEnemy(id))
+                    {
+                        stompedThisTick = true;
+                        isGrounded = false;
+                        velocity.y = jumpVelocity * 0.6f;
+                        continue;
+                    }
+                }
+
                 if (CollisionManager.Instance.isHazard(hitId[i]))
                 {
                     if (invincibilityTimer > 0) // only take damage if not invincible
                     {
                         if(CollisionManager.Instance.isEnemy(id))
                         {
-                            world.RemoveObject(id); 
+                            world.DefeatEnemy(id, stomped: false);
                         }
                         else
                         {
