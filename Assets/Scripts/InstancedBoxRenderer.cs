@@ -18,11 +18,18 @@ public class InstancedBoxRenderer
         this.material = material;
     }
 
-    public void Render(List<Matrix4x4> matrices) {
+    public void Render(List<Matrix4x4> matrices)
+    {
         Render(matrices, null);
     }
 
     public void Render(List<Matrix4x4> matrices, Camera camera)
+    {
+        Render(matrices, camera, -1);
+    }
+
+    public void Render(
+        List<Matrix4x4> matrices, Camera camera, int excludedIndex)
     {
         if (camera != null)
         {
@@ -35,9 +42,11 @@ public class InstancedBoxRenderer
 
             for (int j = 0; j < count; j++)
             {
-                Matrix4x4 matrix = matrices[i+j];
+                int index = i + j;
+                Matrix4x4 matrix = matrices[index];
 
-                if (camera != null && !IsInsideCamera(matrix))
+                if (index == excludedIndex ||
+                    (camera != null && !IsInsideCamera(matrix)))
                 {
                     matrix *= Matrix4x4.Scale(Vector3.zero);
                 }
@@ -48,7 +57,7 @@ public class InstancedBoxRenderer
             Graphics.DrawMeshInstanced(mesh, 0, material, batch, count);
         }
     }
-
+    
     private bool IsInsideCamera(Matrix4x4 matrix)
     {
         Bounds bounds = mesh.bounds;

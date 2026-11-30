@@ -19,6 +19,7 @@ public class BoxWorld
     private readonly List<Vector4> enemyData = new List<Vector4>(); 
 
     public int PlayerId { get; private set; } = -1;
+    public int PlayerMatrixIndex => playerMatrixIndex;
 
     private readonly float width;
     private readonly float height;

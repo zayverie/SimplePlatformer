@@ -26,6 +26,15 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public Vector3 playerStartPosition = new Vector3(-90, 10, 0);
     public float movementSpeed = 5f;
     public float gravity = 9.8f;
+    [SerializeField] private Color hurtColor = Color.red;
+
+    [Tooltip("Time taken to flash toward the hurt color.")]
+    [Min(0f)]
+    [SerializeField] private float hurtColorDuration = 0.05f;
+
+    [Tooltip("Time taken to return to the original color.")]
+    [Min(0f)]
+    [SerializeField] private float hurtColorRecoveryDuration = 0.25f;
 
     [Header("Camera")]
     public PlayerCameraFollow cameraFollow;
@@ -61,7 +70,13 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private InstancedBoxRenderer fireballPowerUpRenderer;
     private InstancedBoxRenderer extraLifePowerUpRenderer;
     private InstancedBoxRenderer invincibilityPowerUpRenderer;
+    private InstancedBoxRenderer playerRenderer;
+    private Material playerMaterial;
+    private Color originalPlayerColor;
+    private float hurtColorElapsed;
 
+    private readonly List<Matrix4x4> playerMatrices =
+        new List<Matrix4x4>(1) { Matrix4x4.identity };
     private readonly List<Matrix4x4> editModeMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeSpikeMatrices = new List<Matrix4x4>();
     private readonly List<Matrix4x4> editModeEnemyMatrices = new List<Matrix4x4>();
@@ -131,6 +146,9 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         renderingCamera = cameraFollow.GetComponent<Camera>();
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
+        playerMaterial = new Material(material);
+        originalPlayerColor = playerMaterial.color;
+        playerRenderer = new InstancedBoxRenderer(mesh, playerMaterial);
         Material activeSpikeMaterial = spikeMaterial != null ? spikeMaterial : material;
 
         boxRenderer = new InstancedBoxRenderer(mesh, material);
@@ -203,7 +221,12 @@ public class EnhancedMeshGenerator : MonoBehaviour
                         hurtSequence.Play(player.Health);
                     }
                 }
-                boxRenderer.Render(world.Matrices, renderingCamera);
+                playerMatrices[0] = world.Matrices[world.PlayerMatrixIndex];
+
+                boxRenderer.Render(
+                    world.Matrices, renderingCamera, world.PlayerMatrixIndex);
+
+                playerRenderer.Render(playerMatrices, renderingCamera);
                 groundRenderer.Render(world.GroundMatrices, renderingCamera);
                 spikeRenderer.Render(world.SpikeMatrices, renderingCamera);
                 enemyRenderer.Render(world.EnemyMatrices, renderingCamera);
@@ -218,6 +241,14 @@ public class EnhancedMeshGenerator : MonoBehaviour
             RenderEditModePreview();
         }
         
+    }
+
+    private void OnDestroy()
+    {
+        if (playerMaterial != null)
+        {
+            Destroy(playerMaterial);
+        }
     }
 
     private void RenderEditModePreview()
@@ -333,6 +364,33 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private void UpdateHurtBounce(float deltaTime)
     {
         player?.TickHurtBounce(deltaTime);
+
+        hurtColorElapsed += deltaTime;
+
+        Color targetColor = hurtColor;
+        targetColor.a = originalPlayerColor.a;
+
+        if (hurtColorElapsed < hurtColorDuration)
+        {
+            float progress = Interpolate.GetLerpTime(
+                hurtColorElapsed, hurtColorDuration);
+
+            playerMaterial.color = Color.Lerp(
+                originalPlayerColor,
+                targetColor,
+                Ease.OutCubic(progress));
+        }
+        else
+        {
+            float progress = Interpolate.GetLerpTime(
+                hurtColorElapsed - hurtColorDuration,
+                hurtColorRecoveryDuration);
+
+            playerMaterial.color = Color.Lerp(
+                targetColor,
+                originalPlayerColor,
+                Ease.OutCubic(progress));
+        }
     }
 
     private void RespawnPlayer()
@@ -343,6 +401,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
             constantZPosition);
 
         player?.Respawn(startPosition);
+        playerMaterial.color = originalPlayerColor;
+        hurtColorElapsed = 0f;
     }
 
     private void CompletePlayerHurt()
