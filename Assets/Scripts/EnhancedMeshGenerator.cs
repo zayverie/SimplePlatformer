@@ -153,6 +153,13 @@ public class EnhancedMeshGenerator : MonoBehaviour
             return;
         }
 
+        if (scorePopupFont == null)
+        {
+            Debug.LogError(
+                "Score popups require a font. Assign Score Popup Font " +
+                "under Score Feedback in the EnhancedMeshGenerator Inspector.", this);
+        }
+
         SetupCamera();
         InitializeRenderers();
 

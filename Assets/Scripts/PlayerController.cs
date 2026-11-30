@@ -17,8 +17,8 @@ public class PlayerController
     private Vector3 position;
     private int health = 3;
     private Vector3 velocity;
-    private float invulnerabilityAfterHitTimer = 0f; // timer for invulnerability after taking damage
-    private float invulnerabilityAfterHitDuration = 1.0f; // duration of invulnerability after taking damage
+    private float invulnerabilityAfterHitTimer = 0f;
+    private float invulnerabilityAfterHitDuration = 1.0f;
     private bool isGrounded;
     private bool stompedThisTick;
 
@@ -28,7 +28,7 @@ public class PlayerController
     private bool hasFireballPowerup = false;
     private float fireTimer = 0f;
     private float facingDirection = 1f; // 1 for right, -1 for left
-    private float invincibilityTimer = 0f; // timer for invincibility after collecting a power-up
+    private float invincibilityTimer = 0f;
 
     public int Health => health;
     public bool IsHurt { get; private set; }
@@ -189,7 +189,6 @@ public class PlayerController
     {
         if (CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out var hitId))
         {
-            // A fall death takes priority over every pickup and protection state.
             foreach (int id in hitId)
             {
                 if (CollisionManager.Instance.IsInstaKill(id))
@@ -210,7 +209,7 @@ public class PlayerController
 
                 if (powerUp != PowerUpType.None)
                 {
-                    world.RemoveObject(id); // remove the power-up from the world
+                    world.RemoveObject(id);
                     if (powerUp == PowerUpType.Fireball)
                     {
                         hasFireballPowerup = true;
@@ -225,7 +224,7 @@ public class PlayerController
                         invincibilityTimer = 8f; 
                     }
                     PowerUpCollected?.Invoke(powerUp);
-                    continue; // skip to the next collider since this one is a power-up
+                    continue;
                 }
 
                 if (invincibilityTimer <= 0f && CollisionManager.Instance.isEnemy(id) &&
@@ -234,7 +233,6 @@ public class PlayerController
                     CollisionManager.Instance.TryGetBounds(id, out var enemyBounds) &&
                     position.y - playerBounds.Extents.y >= enemyBounds.Max.y - 0.01f)
                 {
-                    // Ground probes and horizontal checks defer a top landing to vertical movement.
                     if (!allowStomp) continue;
 
                     if (world.DefeatEnemy(id))
@@ -248,7 +246,7 @@ public class PlayerController
 
                 if (CollisionManager.Instance.isHazard(hitId[i]))
                 {
-                    if (invincibilityTimer > 0) // only take damage if not invincible
+                    if (invincibilityTimer > 0)
                     {
                         if(CollisionManager.Instance.isEnemy(id))
                         {
@@ -262,15 +260,15 @@ public class PlayerController
                     else
                     {
                         TakeDamage(1);
-                        blocked = true; // blocked by a hazard
+                        blocked = true;
                     }
                     continue;
                 }
-                blocked = true; // blocked by a non-power-up, non-hazard collider
+                blocked = true;
             }
             return blocked;
         }
-        return false; // no collision, not blocked
+        return false;
     }
 
     private void TakeDamage(int amount, bool ignoreProtection = false)

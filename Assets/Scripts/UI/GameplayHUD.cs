@@ -8,10 +8,12 @@ public class GameplayHUD : MonoBehaviour
     [Header("Gameplay")]
     [SerializeField] private EnhancedMeshGenerator meshGenerator;
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private ScoreManager scoreManager;
 
     [Header("Text")]
     [SerializeField] private TMP_Text livesTxt;
     [SerializeField] private TMP_Text timerTxt;
+    [SerializeField] private TMP_Text scoreTxt;
 
     #endregion
 
@@ -36,10 +38,19 @@ public class GameplayHUD : MonoBehaviour
         gameManager.ElapsedTimeChanged += UpdateTimeText;
 
         UpdateTimeText(gameManager.ElapsedTime);
+
+        if (scoreManager != null && scoreTxt != null)
+        {
+            scoreManager.ScoreChanged += UpdateScoreText;
+            UpdateScoreText(scoreManager.Score);
+        }
     }
 
     private void OnDisable()
     {
+        if (scoreManager != null)
+            scoreManager.ScoreChanged -= UpdateScoreText;
+
         if (gameManager != null)
         {
             gameManager.ElapsedTimeChanged -= UpdateTimeText;
@@ -58,6 +69,11 @@ public class GameplayHUD : MonoBehaviour
     #endregion
 
     #region Display
+
+    private void UpdateScoreText(int score)
+    {
+        scoreTxt.text = $"SCORE: {score:000000000}";
+    }
 
     private void UpdateTimeText(float timeSeconds)
     {

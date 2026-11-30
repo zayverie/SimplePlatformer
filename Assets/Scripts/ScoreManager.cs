@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
@@ -5,6 +6,7 @@ public class ScoreManager : MonoBehaviour
     public static ScoreManager Instance { get; private set; }
 
     public int Score { get; private set; }
+    public event Action<int> ScoreChanged;
 
     private void Awake()
     {
@@ -30,6 +32,7 @@ public class ScoreManager : MonoBehaviour
         if (amount < 0) return;
 
         Score += amount;
+        ScoreChanged?.Invoke(Score);
     }
 
     public void RemoveScore(int amount)
@@ -37,10 +40,12 @@ public class ScoreManager : MonoBehaviour
         if (amount < 0) return;
 
         Score = Mathf.Max(0, Score - amount);
+        ScoreChanged?.Invoke(Score);
     }
 
     public void ResetScore()
     {
         Score = 0;
+        ScoreChanged?.Invoke(Score);
     }
 }
