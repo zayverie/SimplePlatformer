@@ -45,11 +45,11 @@ public class InstancedBoxRenderer
                 int index = i + j;
                 Matrix4x4 matrix = matrices[index];
 
-                if (index == excludedIndex ||
-                    (camera != null && !IsInsideCamera(matrix)))
-                {
-                    matrix *= Matrix4x4.Scale(Vector3.zero);
-                }
+                // if (index == excludedIndex ||
+                //     (camera != null && !IsInsideCamera(matrix)))
+                // {
+                //     matrix *= Matrix4x4.Scale(Vector3.zero);
+                // }
 
                 batch[j] = matrix;
             }
@@ -58,38 +58,38 @@ public class InstancedBoxRenderer
         }
     }
     
-    private bool IsInsideCamera(Matrix4x4 matrix)
-    {
-        Bounds bounds = mesh.bounds;
-        Vector3 center = matrix.MultiplyPoint3x4(bounds.center);
-        Vector3 halfWidth = matrix.MultiplyVector(
-            new Vector3(bounds.extents.x, 0f, 0f)
-        );
+//     private bool IsInsideCamera(Matrix4x4 matrix)
+//     {
+//         Bounds bounds = mesh.bounds;
+//         Vector3 center = matrix.MultiplyPoint3x4(bounds.center);
+//         Vector3 halfWidth = matrix.MultiplyVector(
+//             new Vector3(bounds.extents.x, 0f, 0f)
+//         );
         
-        Vector3 halfHeight = matrix.MultiplyVector(
-            new Vector3(0f, bounds.extents.y, 0f)
-        );
+//         Vector3 halfHeight = matrix.MultiplyVector(
+//             new Vector3(0f, bounds.extents.y, 0f)
+//         );
 
-        Vector3 halfDepth = matrix.MultiplyVector(
-            new Vector3(0f, 0f, bounds.extents.z)
-        );
+//         Vector3 halfDepth = matrix.MultiplyVector(
+//             new Vector3(0f, 0f, bounds.extents.z)
+//         );
 
-        foreach (Plane plane in cameraPlanes)
-        {
-            float centerDist =
-                Vector3.Dot(plane.normal, center) + plane.distance;
+//         foreach (Plane plane in cameraPlanes)
+//         {
+//             float centerDist =
+//                 Vector3.Dot(plane.normal, center) + plane.distance;
 
-            float projectedRadius =
-                Mathf.Abs(Vector3.Dot(plane.normal, halfWidth)) +
-                Mathf.Abs(Vector3.Dot(plane.normal, halfHeight)) +
-                Mathf.Abs(Vector3.Dot(plane.normal, halfDepth));
+//             float projectedRadius =
+//                 Mathf.Abs(Vector3.Dot(plane.normal, halfWidth)) +
+//                 Mathf.Abs(Vector3.Dot(plane.normal, halfHeight)) +
+//                 Mathf.Abs(Vector3.Dot(plane.normal, halfDepth));
 
-            if (centerDist + projectedRadius < 0f)
-            {
-                return false;
-            }
-        }
+//             if (centerDist + projectedRadius < 0f)
+//             {
+//                 return false;
+//             }
+//         }
 
-        return true;
-    }
+//         return true;
+//     }
 }

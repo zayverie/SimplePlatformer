@@ -79,6 +79,7 @@ public class PlayerController
             ApplyGravity(deltaTime);
             MoveHorizontal(deltaTime);
             MoveVertical(deltaTime);
+            IsBlocked(position); 
         }
 
         world.MovePlayer(position);

@@ -128,19 +128,24 @@ public class CollisionManager : MonoBehaviour
         }
     }
 
-    // Checks box "id" against every other box as if it were at newCenter.
     public bool CheckCollision(int id, Vector3 newCenter, out List<int> collidingIds)
     {
         collidingIds = new List<int>();
         if (!_colliders.TryGetValue(id, out AABBBounds current))
             return false;
 
-        AABBBounds temp = new AABBBounds(newCenter, current.Size, -1);
-
         foreach (var kvp in _colliders)
         {
             if (kvp.Key == id) continue;
 
+            Vector3 testCenter = newCenter;
+            Quaternion rot = kvp.Value.Matrix.rotation;
+            if (rot != Quaternion.identity && rot.eulerAngles != Vector3.zero)
+            {
+                testCenter = kvp.Value.Center + Quaternion.Inverse(rot) * (newCenter - kvp.Value.Center);
+            }
+
+            AABBBounds temp = new AABBBounds(testCenter, current.Size, -1);
             if (temp.Intersects(kvp.Value))
             {
                 collidingIds.Add(kvp.Key);
