@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEditor;
 
 // Only job: read Inspector settings, build the pieces (mesh, world, player, renderer),
 // and drive them from Start()/Update(). See GameplaySystems_README.md for how they fit together.
@@ -63,7 +64,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public float groundDepth = 200f;
     
     [Header("Level Design")]
-    public LevelShapes[] levelShapes;
+    public LevelShapeGroup[] shapeGroups = new LevelShapeGroup[0];
+
+    // Retain the serialized field so older scenes continue to load their original entries.
+    [HideInInspector] public LevelShapes[] levelShapes;
 
     private BoxWorld world;
     private Camera renderingCamera;
@@ -200,9 +204,9 @@ public class EnhancedMeshGenerator : MonoBehaviour
         world.CreateGround(new Vector3(0, groundY, constantZPosition), groundWidth, groundDepth);
         // world.SpawnRandomBoxes(instanceCount - 2, new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
 
-        if (levelShapes != null)
+        if (levelShapes != null || shapeGroups != null)
         {
-            foreach(LevelShapes shape in levelShapes)
+            foreach(LevelShapes shape in EnumerateLevelShapes())
             {
                 Vector3 position = new Vector3(shape.position.x, shape.position.y, constantZPosition);
 
@@ -261,6 +265,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
             {
                 if (gameManager != null &&
                     gameManager.IsRunning &&
+                    !gameManager.IsPaused &&
                     !player.IsHurt)
                 {
                     world.UpdateSpinningSticks(Time.deltaTime);
@@ -329,6 +334,55 @@ public class EnhancedMeshGenerator : MonoBehaviour
         }
     }
 
+    private readonly List<LevelShapes> orderedLevelShapes = new List<LevelShapes>();
+
+    private IEnumerable<LevelShapes> EnumerateLevelShapes()
+    {
+        orderedLevelShapes.Clear();
+        if (levelShapes != null)
+        {
+            foreach (LevelShapes shape in levelShapes)
+            {
+                if (shape != null) orderedLevelShapes.Add(shape);
+            }
+        }
+
+        if (shapeGroups != null)
+        {
+            foreach (LevelShapeGroup group in shapeGroups)
+            {
+                if (group == null || group.shapes == null) continue;
+                foreach (LevelShapes shape in group.shapes)
+                {
+                    if (shape != null) orderedLevelShapes.Add(shape);
+                }
+            }
+        }
+
+        // Grouping is for authoring; migrated entries retain their original collision creation order.
+        if (orderedLevelShapes.Exists(shape => shape.creationOrder >= 0))
+        {
+            orderedLevelShapes.Sort((a, b) =>
+                (a.creationOrder < 0 ? int.MaxValue : a.creationOrder).CompareTo(
+                    b.creationOrder < 0 ? int.MaxValue : b.creationOrder));
+        }
+        return orderedLevelShapes;
+    }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (Application.isPlaying) return;
+
+        Vector3 spawn = new Vector3(playerStartPosition.x, playerStartPosition.y, constantZPosition);
+        Color previousColor = Gizmos.color;
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireCube(spawn, new Vector3(width, height, depth));
+        Handles.Label(spawn + Vector3.up * (height * 0.5f + 0.3f), "PLAYER SPAWN");
+        Gizmos.color = previousColor;
+    }
+#endif
+
     private void RenderEditModePreview()
     {
         editModeMatrices.Clear();
@@ -341,15 +395,18 @@ public class EnhancedMeshGenerator : MonoBehaviour
         editModeEnemyMatrices.Clear();
         editModeSpinningStickMatrices.Clear();
 
+        Vector3 playerStart = new Vector3(playerStartPosition.x, playerStartPosition.y, constantZPosition);
+        editModeMatrices.Add(Matrix4x4.TRS(playerStart, Quaternion.identity, Vector3.one));
+
         groundRenderer.Render(new List<Matrix4x4>{
             (Matrix4x4.TRS(     
             new Vector3(0, groundY, constantZPosition),  
             Quaternion.identity,    
             new Vector3(groundWidth, 1f, groundDepth)))
         });
-        if (levelShapes != null)
+        if (levelShapes != null || shapeGroups != null)
         {
-            foreach(LevelShapes shape in levelShapes)
+            foreach(LevelShapes shape in EnumerateLevelShapes())
             {
                 Vector3 position = new Vector3(shape.position.x, shape.position.y, constantZPosition);
                 if (shape.isSpike)

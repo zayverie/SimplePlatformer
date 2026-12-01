@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     #region Run State
 
     public bool IsRunning { get; private set; }
+    public bool IsPaused => Time.timeScale == 0f;
     public float ElapsedTime { get; private set; }
 
     public event Action<float> ElapsedTimeChanged;
@@ -59,7 +60,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (!IsRunning) return;
+        if (!IsRunning || IsPaused) return;
 
         ElapsedTime += Time.deltaTime;
         ElapsedTimeChanged?.Invoke(ElapsedTime);
