@@ -800,7 +800,7 @@ MonoBehaviour:
   width: 1
   height: 1
   depth: 1
-  playerStartPosition: {x: -90, y: 10, z: 0}
+  playerStartPosition: {x: 15, y: 5, z: 0}
   movementSpeed: 5
   gravity: 9.8
   hurtColor: {r: 1, g: 0, b: 0, a: 1}
@@ -1220,6 +1220,558 @@ MonoBehaviour:
     scale: {x: 1, y: 1.5, z: 0.81}
     rotation: {x: 0, y: 0, z: 0}
     isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 27.9, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 29.1, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 30.3, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 54.7, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 55.9, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 57.1, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 59.7, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 62.5, y: 28.72, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 74.7, y: 21.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 72.1, y: 21.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 42.2, y: 21.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 39.7, y: 21.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 37, y: 21.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 34.6, y: 21.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 28.8, y: 21.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 22.8, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 34.2, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 29.3, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike180
+    position: {x: 31.3, y: 18.9, z: 0}
+    scale: {x: 1, y: 2.48, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 34.2, y: 19.1, z: 0}
+    scale: {x: 1, y: 2.09, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 63.3, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 64.5, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 65.7, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 17.7, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 5.2, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 6.51, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 3.93, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 2.59, y: 14.7, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 5.2, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 6.47, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 7.67, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 3.94, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 2.56, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 33.1, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 37.5, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 38.7, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike0
+    position: {x: 39.9, y: 0.91, z: 0}
+    scale: {x: 1, y: 1.5, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike180
+    position: {x: 19.9, y: 4.59, z: 0}
+    scale: {x: 1, y: 3.03, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike180
+    position: {x: 35.4, y: 4.59, z: 0}
+    scale: {x: 1, y: 3.03, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Spike180
+    position: {x: 40.5, y: 4.59, z: 0}
+    scale: {x: 1, y: 3.03, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 1
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Box
+    position: {x: 27.4, y: 15.1, z: 0}
+    scale: {x: 1, y: 2.3, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Box
+    position: {x: 22.5, y: 1.2, z: 0}
+    scale: {x: 1, y: 2.3, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Box
+    position: {x: 51.3, y: 15.1, z: 0}
+    scale: {x: 1, y: 2.3, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Box
+    position: {x: 77.9, y: 8.1, z: 0}
+    scale: {x: 1, y: 2.3, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Box
+    position: {x: 14.2, y: 8.1, z: 0}
+    scale: {x: 1, y: 2.3, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Box
+    position: {x: 31.3, y: 14.4, z: 0}
+    scale: {x: 1, y: 0.97, z: 0.81}
+    rotation: {x: 0, y: 0, z: 0}
+    isSpike: 0
     powerUpType: 0
     isEnemy: 0
     enemyScoreReward: 100
@@ -1768,7 +2320,7 @@ MonoBehaviour:
     isGoal: 0
     isCheckpoint: 0
   - name: Enemy
-    position: {x: 3.5, y: 0.7, z: 0}
+    position: {x: 59.11, y: 0.7, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
     rotation: {x: 0, y: 0, z: 180}
     isSpike: 0
@@ -1817,6 +2369,90 @@ MonoBehaviour:
     isCheckpoint: 0
   - name: Enemy
     position: {x: -12.4, y: 0.7, z: 0}
+    scale: {x: 1, y: 1, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 1
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Enemy
+    position: {x: 25.94, y: 7.5, z: 0}
+    scale: {x: 1, y: 1, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 1
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Enemy
+    position: {x: 31.5, y: 7.5, z: 0}
+    scale: {x: 1, y: 1, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 1
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Enemy
+    position: {x: 38.2, y: 7.5, z: 0}
+    scale: {x: 1, y: 1, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 1
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Enemy
+    position: {x: 45.6, y: 7.5, z: 0}
+    scale: {x: 1, y: 1, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 1
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Enemy
+    position: {x: 59.9, y: 7.5, z: 0}
+    scale: {x: 1, y: 1, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 1
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Enemy
+    position: {x: 68.2, y: 7.5, z: 0}
+    scale: {x: 1, y: 1, z: 0.81}
+    rotation: {x: 0, y: 0, z: 180}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 1
+    enemyScoreReward: 100
+    isSpinningStick: 0
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: Enemy
+    position: {x: 76.2, y: 7.5, z: 0}
     scale: {x: 1, y: 1, z: 0.81}
     rotation: {x: 0, y: 0, z: 180}
     isSpike: 0
@@ -1984,7 +2620,31 @@ MonoBehaviour:
     isGoal: 0
     isCheckpoint: 0
   - name: SpinningStick
+    position: {x: 27.8, y: 2.7, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
     position: {x: 45.8, y: 2.7, z: 0}
+    scale: {x: 4.57, y: 2, z: 0.81}
+    rotation: {x: 0, y: 0, z: 90}
+    isSpike: 0
+    powerUpType: 0
+    isEnemy: 0
+    enemyScoreReward: 100
+    isSpinningStick: 1
+    spinClockwise: 0
+    isGoal: 0
+    isCheckpoint: 0
+  - name: SpinningStick
+    position: {x: 62.1, y: 2.7, z: 0}
     scale: {x: 4.57, y: 2, z: 0.81}
     rotation: {x: 0, y: 0, z: 90}
     isSpike: 0
