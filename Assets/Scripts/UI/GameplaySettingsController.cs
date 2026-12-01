@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameplaySettingsController : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class GameplaySettingsController : MonoBehaviour
     [SerializeField] private EnhancedMeshGenerator meshGenerator;
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private UnityEngine.UI.Button closeButton;
+    [SerializeField] private UnityEngine.UI.Button restartButton;
+    [SerializeField] private UnityEngine.UI.Button resumeButton;
+    [SerializeField] private UnityEngine.UI.Button returnToMenuButton;
     [SerializeField] private TMP_Dropdown displayModeDropdown;
     [SerializeField] private UnityEngine.UI.Slider musicVolumeSlider;
     [SerializeField] private UnityEngine.UI.Slider sfxVolumeSlider;
@@ -17,7 +21,8 @@ public class GameplaySettingsController : MonoBehaviour
     private void Awake()
     {
         if (gameManager == null || meshGenerator == null || settingsPanel == null ||
-            closeButton == null || displayModeDropdown == null ||
+            closeButton == null || restartButton == null || resumeButton == null ||
+            returnToMenuButton == null || displayModeDropdown == null ||
             musicVolumeSlider == null || sfxVolumeSlider == null)
         {
             Debug.LogError("Assign all GameplaySettingsController references.", this);
@@ -31,6 +36,9 @@ public class GameplaySettingsController : MonoBehaviour
     private void OnEnable()
     {
         closeButton.onClick.AddListener(CloseSettings);
+        restartButton.onClick.AddListener(Restart);
+        resumeButton.onClick.AddListener(CloseSettings);
+        returnToMenuButton.onClick.AddListener(ReturnToMenu);
         displayModeDropdown.onValueChanged.AddListener(GameSettings.SetDisplayMode);
         musicVolumeSlider.onValueChanged.AddListener(GameSettings.SetMusicVolume);
         sfxVolumeSlider.onValueChanged.AddListener(GameSettings.SetSfxVolume);
@@ -61,7 +69,7 @@ public class GameplaySettingsController : MonoBehaviour
         isOpen = true;
         Time.timeScale = 0f;
         settingsPanel.SetActive(true);
-        closeButton.Select();
+        resumeButton.Select();
         SFXHandler.Instance?.PlayMenuClick();
     }
 
@@ -77,10 +85,33 @@ public class GameplaySettingsController : MonoBehaviour
         SFXHandler.Instance?.PlayMenuClick();
     }
 
+    private void Restart()
+    {
+        string scenePath = gameObject.scene.path;
+        CloseSettings();
+        CollisionManager.Instance.ClearColliders();
+#if UNITY_EDITOR
+        UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
+            scenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+        SceneManager.LoadScene(scenePath, LoadSceneMode.Single);
+#endif
+    }
+
+    private void ReturnToMenu()
+    {
+        CloseSettings();
+        CollisionManager.Instance.ClearColliders();
+        SceneManager.LoadScene("Main Menu", LoadSceneMode.Single);
+    }
+
     private void OnDisable()
     {
         CloseSettings();
         if (closeButton != null) closeButton.onClick.RemoveListener(CloseSettings);
+        if (restartButton != null) restartButton.onClick.RemoveListener(Restart);
+        if (resumeButton != null) resumeButton.onClick.RemoveListener(CloseSettings);
+        if (returnToMenuButton != null) returnToMenuButton.onClick.RemoveListener(ReturnToMenu);
         if (displayModeDropdown != null)
             displayModeDropdown.onValueChanged.RemoveListener(GameSettings.SetDisplayMode);
         if (musicVolumeSlider != null)
