@@ -30,6 +30,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public Vector3 playerStartPosition = new Vector3(-90, 10, 0);
     public float movementSpeed = 5f;
     public float gravity = 9.8f;
+    [SerializeField] private Color playerColor = Color.skyBlue;
     [SerializeField] private Color hurtColor = Color.red;
 
     [Tooltip("Time taken to flash toward the hurt color.")]
@@ -184,6 +185,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         renderingCamera = cameraFollow.GetComponent<Camera>();
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
         playerMaterial = new Material(material);
+        playerMaterial.color = playerColor;
         playerRenderer = new InstancedBoxRenderer(mesh, playerMaterial);
 
         Material activeEnemyMaterial = enemyMaterial != null

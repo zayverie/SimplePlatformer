@@ -803,6 +803,7 @@ MonoBehaviour:
   playerStartPosition: {x: -90, y: 10, z: 0}
   movementSpeed: 5
   gravity: 9.8
+  playerColor: {r: 0.5294118, g: 0.8078432, b: 0.9215687, a: 1}
   hurtColor: {r: 1, g: 0, b: 0, a: 1}
   hurtColorDuration: 0.05
   hurtColorRecoveryDuration: 0.25
@@ -2016,7 +2017,7 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: SpinningStick_RowTwo
       creationOrder: 140
-      position: {x: 87.9, y: 23.5, z: 0}
+      position: {x: 86.5, y: 23.5, z: 0}
       scale: {x: 4.57, y: 2, z: 0.81}
       rotation: {x: 0, y: 0, z: -90}
       isSpike: 0
@@ -2317,7 +2318,7 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: SpinningStick_RowThree
       creationOrder: 143
-      position: {x: 11.18, y: 16.5, z: 0}
+      position: {x: 13.5, y: 16.5, z: 0}
       scale: {x: 4.57, y: 2, z: 0.81}
       rotation: {x: 0, y: 0, z: 90}
       isSpike: 0
@@ -2540,7 +2541,7 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: SpinningStick_RowFour
       creationOrder: 146
-      position: {x: 88.1, y: 9.5, z: 0}
+      position: {x: 86.5, y: 9.5, z: 0}
       scale: {x: 4.57, y: 2, z: 0.81}
       rotation: {x: 0, y: 0, z: 90}
       isSpike: 0
@@ -2594,8 +2595,21 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: Ground_RowFive
       creationOrder: 25
-      position: {x: 29, y: -0.3, z: 0}
-      scale: {x: 139.4, y: 1, z: 0.81}
+      position: {x: 13, y: -0.3, z: 0}
+      scale: {x: 107.4, y: 1, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 0
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Ground_RowFive
+      creationOrder: 25
+      position: {x: 85.45, y: -0.3, z: 0}
+      scale: {x: 26.5, y: 1, z: 0.81}
       rotation: {x: 0, y: 0, z: 0}
       isSpike: 0
       powerUpType: 0
@@ -2735,6 +2749,97 @@ MonoBehaviour:
       spinClockwise: 0
       isGoal: 0
       isCheckpoint: 0
+    - name: Spike0_RowFive
+      creationOrder: 70
+      position: {x: 51.4, y: 0.5, z: 0}
+      scale: {x: 1, y: 1.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 1
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Spike0_RowFive
+      creationOrder: 70
+      position: {x: 58, y: 0.5, z: 0}
+      scale: {x: 1, y: 1.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 1
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Spike0_RowFive
+      creationOrder: 70
+      position: {x: 82, y: 0.5, z: 0}
+      scale: {x: 1, y: 1.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 1
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Spike0_RowFive
+      creationOrder: 70
+      position: {x: 83, y: 0.5, z: 0}
+      scale: {x: 1, y: 1.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 1
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Spike0_RowFive
+      creationOrder: 70
+      position: {x: 85.7, y: 0.5, z: 0}
+      scale: {x: 1, y: 1.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 1
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Spike0_RowFive
+      creationOrder: 70
+      position: {x: 88.9, y: 0.5, z: 0}
+      scale: {x: 1, y: 1.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 1
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Spike0_RowFive
+      creationOrder: 70
+      position: {x: 89.8, y: 0.5, z: 0}
+      scale: {x: 1, y: 1.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 1
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
     - name: Spike180_RowFive
       creationOrder: 71
       position: {x: 19.9, y: 4.59, z: 0}
@@ -2787,6 +2892,58 @@ MonoBehaviour:
       spinClockwise: 0
       isGoal: 0
       isCheckpoint: 0
+    - name: Box_RowFive
+      creationOrder: 75
+      position: {x: 54.8, y: 1.2, z: 0}
+      scale: {x: 1, y: 2.3, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 0
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Box_RowFive
+      creationOrder: 75
+      position: {x: 66.2, y: 1.2, z: 0}
+      scale: {x: 1, y: 2.3, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 0
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Box_RowFive
+      creationOrder: 75
+      position: {x: 69.5, y: 1.51, z: 0}
+      scale: {x: 1, y: 2.89, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 0
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
+    - name: Box_RowFive
+      creationOrder: 75
+      position: {x: 72.7, y: 1.93, z: 0}
+      scale: {x: 1, y: 3.74, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 0
+      powerUpType: 0
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
     - name: Enemy_RowFive
       creationOrder: 125
       position: {x: 59.11, y: 0.7, z: 0}
@@ -2828,7 +2985,7 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: SpinningStick_RowFive
       creationOrder: 149
-      position: {x: 11.51, y: 2.7, z: 0}
+      position: {x: 13.5, y: 2.7, z: 0}
       scale: {x: 4.57, y: 2, z: 0.81}
       rotation: {x: 0, y: 0, z: 90}
       isSpike: 0
