@@ -203,6 +203,35 @@ public class PlayerController
 
         if (blocked)
         {
+            if (velocity.y < 0f &&
+                CollisionManager.Instance.TryGetBounds(world.PlayerId, out var playerBounds) &&
+                CollisionManager.Instance.CheckCollision(world.PlayerId, target, out var hitIds))
+            {
+                float landingY = float.NegativeInfinity;
+                foreach (int id in hitIds)
+                {
+                    if (CollisionManager.Instance.isHazard(id) ||
+                        CollisionManager.Instance.IsInstaKill(id) ||
+                        CollisionManager.Instance.IsGoal(id) ||
+                        CollisionManager.Instance.IsCheckpoint(id) ||
+                        CollisionManager.Instance.GetPowerUpType(id) != PowerUpType.None)
+                        continue;
+
+                    if (CollisionManager.Instance.TryGetBounds(id, out var floorBounds) &&
+                        position.y - playerBounds.Extents.y >= floorBounds.Max.y - 0.01f)
+                    {
+                        landingY = Mathf.Max(landingY, floorBounds.Max.y + playerBounds.Extents.y);
+                    }
+                }
+
+                if (landingY > float.NegativeInfinity)
+                {
+                    // Leave a tiny gap because touching AABBs also count as overlapping.
+                    position.y = landingY + 0.001f;
+                    if (!isGrounded) SFXHandler.Instance?.PlayLanding();
+                    isGrounded = true;
+                }
+            }
             velocity.y = 0f;
         }
         else
