@@ -2790,7 +2790,7 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: Spike0_RowFive
       creationOrder: 70
-      position: {x: 58, y: 0.5, z: 0}
+      position: {x: 56, y: 0.5, z: 0}
       scale: {x: 1, y: 1.5, z: 0.81}
       rotation: {x: 0, y: 0, z: 0}
       isSpike: 1
