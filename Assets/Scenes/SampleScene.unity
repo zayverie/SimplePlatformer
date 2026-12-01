@@ -811,6 +811,9 @@ MonoBehaviour:
   hurtSequence: {fileID: 1943374886}
   gameManager: {fileID: 1059440415}
   scorePopupFont: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  fireballScoreReward: 800
+  invincibilityScoreReward: 2000
+  extraLifeScoreReward: 1000
   constantZPosition: 0
   minX: -50
   maxX: 50
@@ -1885,6 +1888,19 @@ MonoBehaviour:
       spinClockwise: 0
       isGoal: 0
       isCheckpoint: 0
+    - name: Invincibility_RowTwo
+      creationOrder: 42
+      position: {x: 97.6, y: 22.6, z: 0}
+      scale: {x: 1, y: 2.5, z: 0.81}
+      rotation: {x: 0, y: 0, z: 0}
+      isSpike: 0
+      powerUpType: 3
+      isEnemy: 0
+      enemyScoreReward: 100
+      isSpinningStick: 0
+      spinClockwise: 0
+      isGoal: 0
+      isCheckpoint: 0
     - name: Spike0_RowTwo
       creationOrder: 42
       position: {x: 74.7, y: 21.2, z: 0}
@@ -2372,7 +2388,7 @@ MonoBehaviour:
     shapes:
     - name: Box_RowFour
       creationOrder: 22
-      position: {x: 56.1, y: 6.5, z: 0}
+      position: {x: 56.2, y: 6.5, z: 0}
       scale: {x: 85, y: 1, z: 0.81}
       rotation: {x: 0, y: 0, z: 0}
       isSpike: 0
@@ -2606,10 +2622,10 @@ MonoBehaviour:
       isCheckpoint: 1
   - name: RightSide_RowFive
     shapes:
-    - name: Box_RowFive
+    - name: EndGoal_RowFive
       creationOrder: 23
-      position: {x: 96.9, y: 3, z: 0}
-      scale: {x: 3.2, y: 4.86, z: 0.81}
+      position: {x: 97.05, y: -0.3, z: 0}
+      scale: {x: 3.33, y: 1, z: 0.81}
       rotation: {x: 0, y: 0, z: 0}
       isSpike: 0
       powerUpType: 0
@@ -2634,8 +2650,8 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: Ground_RowFive
       creationOrder: 25
-      position: {x: 85.45, y: -0.3, z: 0}
-      scale: {x: 26.5, y: 1, z: 0.81}
+      position: {x: 83.7, y: -0.3, z: 0}
+      scale: {x: 23.2, y: 1, z: 0.81}
       rotation: {x: 0, y: 0, z: 0}
       isSpike: 0
       powerUpType: 0
@@ -2697,13 +2713,13 @@ MonoBehaviour:
       spinClockwise: 0
       isGoal: 0
       isCheckpoint: 0
-    - name: Spike0_RowFive
+    - name: Fireball_RowFive
       creationOrder: 65
-      position: {x: 3.94, y: 0.5, z: 0}
-      scale: {x: 1, y: 1.5, z: 0.81}
+      position: {x: 1.49, y: 1.63, z: 0}
+      scale: {x: 1, y: 2.5, z: 0.81}
       rotation: {x: 0, y: 0, z: 0}
-      isSpike: 1
-      powerUpType: 0
+      isSpike: 0
+      powerUpType: 1
       isEnemy: 0
       enemyScoreReward: 100
       isSpinningStick: 0
@@ -2712,7 +2728,7 @@ MonoBehaviour:
       isCheckpoint: 0
     - name: Spike0_RowFive
       creationOrder: 66
-      position: {x: 2.56, y: 0.5, z: 0}
+      position: {x: 3.26, y: 0.5, z: 0}
       scale: {x: 1, y: 1.5, z: 0.81}
       rotation: {x: 0, y: 0, z: 0}
       isSpike: 1

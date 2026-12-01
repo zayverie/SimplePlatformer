@@ -51,6 +51,11 @@ public class EnhancedMeshGenerator : MonoBehaviour
     [Header("Score Feedback")]
     [SerializeField] private TMP_FontAsset scorePopupFont;
 
+    [Header("Powerup Score Rewards")]
+    [Min(0)] [SerializeField] private int fireballScoreReward = 800;
+    [Min(0)] [SerializeField] private int invincibilityScoreReward = 2000;
+    [Min(0)] [SerializeField] private int extraLifeScoreReward = 1000;
+
     [Header("World Layout")]
     [Tooltip("Player, ground, and random boxes all share this Z so the scene stays on one plane.")]
     public float constantZPosition = 0f;
@@ -199,7 +204,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         CollisionManager.Instance.ClearColliders();
         world = new BoxWorld(width, height, depth);
-        world.EnemyDefeatedAtPosition += AwardEnemyScore;
+        world.EnemyDefeatedAtPosition += AwardScore;
 
         Vector3 playerStart = new Vector3(playerStartPosition.x, playerStartPosition.y, constantZPosition);
         world.CreatePlayer(playerStart);
@@ -243,6 +248,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
             }
         }
         player = new PlayerController(world, cameraFollow, playerStart, movementSpeed, gravity);
+        player.PowerUpCollected += AwardPowerUpScore;
         playerFeedback = new PlayerVisualFeedback(
             playerMaterial, player,
             (extraLifePowerupMaterial != null ? extraLifePowerupMaterial : material).color,
@@ -321,8 +327,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     {
         if (world != null)
         {
-            world.EnemyDefeatedAtPosition -= AwardEnemyScore;
+            world.EnemyDefeatedAtPosition -= AwardScore;
         }
+
+        if (player != null) player.PowerUpCollected -= AwardPowerUpScore;
 
         playerFeedback?.Cleanup();
 
@@ -494,7 +502,22 @@ public class EnhancedMeshGenerator : MonoBehaviour
     //     world.AddRandomBox(new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
     // }
 
-    private void AwardEnemyScore(int reward, Vector3 position)
+    private void AwardPowerUpScore(PowerUpType powerUp)
+    {
+        int reward = powerUp switch
+        {
+            PowerUpType.Fireball => fireballScoreReward,
+            PowerUpType.Invincibility => invincibilityScoreReward,
+            PowerUpType.ExtraLife => extraLifeScoreReward,
+            _ => 0
+        };
+
+        Vector3 position = world.Matrices[world.PlayerMatrixIndex].GetColumn(3);
+        position.y += height * 0.5f;
+        AwardScore(Mathf.Max(0, reward), position);
+    }
+
+    private void AwardScore(int reward, Vector3 position)
     {
         ScoreManager.Instance.AddScore(reward);
         if (reward > 0 && scorePopupFont != null && renderingCamera != null)
@@ -505,7 +528,6 @@ public class EnhancedMeshGenerator : MonoBehaviour
     {
         player?.TickHurtBounce(deltaTime);
 
-        // Both nonfatal life loss and death bounce; shield absorption does not.
         if (player != null && player.IsHurt)
         {
             playerFeedback.TickDeathFlash(deltaTime);
